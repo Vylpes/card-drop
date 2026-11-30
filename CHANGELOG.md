@@ -16,6 +16,7 @@
 - Stage CI now runs on push to `main` (#476)
 - Dependency updates and security patches (#531)
 - Upgrade `@types/uuid` from v10 to v11 (#561)
+- Upgrade TypeScript to v7 via `@typescript/native` (side-by-side with `@typescript/typescript6` for eslint/ts-jest API) (#559)
 - Upgrade release helper `np` to v12 (`yarn release` still uses `--no-publish`; requires Node.js 22+) (#558)
 - Added Forgejo issue templates (#484)
 
