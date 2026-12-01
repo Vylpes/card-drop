@@ -38,7 +38,7 @@ Only when the issue has one of:
 
 - Any `needs/*` → use `plan-issue` instead
 - `type/admin` → ignore (time logging)
-- `type/bug`, `type/defect`, `type/dependencies`, `type/story`, `type/change` → out of scope for this skill (development runner / normal coding)
+- `type/bug`, `type/defect`, `type/dependencies`, `type/story`, `type/change` → out of scope for this skill (use `develop-issue`)
 
 ## Workflow
 
@@ -157,3 +157,4 @@ Read MCP tool schemas before calling.
 - Examples: [examples.md](examples.md)
 - Template: `.forgejo/ISSUE_TEMPLATE.md`
 - Planning follow-up: `.cursor/skills/plan-issue/SKILL.md`
+- Implementation follow-up: `.cursor/skills/develop-issue/SKILL.md`
