@@ -156,7 +156,7 @@ Do not change title, assignees, milestone, or `type/*` unless asked.
 
 - Issue URL
 - What changed (body / comment / labels)
-- Next step for the human (e.g. reply to questions, or remove `needs/approval` when ready to develop)
+- Next step for the human (e.g. reply to questions, or remove `needs/approval` then use `develop-issue`)
 
 ## MCP tools
 
