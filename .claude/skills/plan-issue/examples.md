@@ -48,11 +48,11 @@ Add `question`, **do not** advance to `needs/estimate`.
 
 ## Example: `needs/estimate`
 
-Criteria solid; touch points are docs + maybe BookStack. Propose **2** points, set `Story Points: 2`, move to `needs/test`.
+Criteria solid; touch points are docs + maybe BookStack. Propose **2** points, set `Story Points: 2`, move to `needs/tests`.
 
 ---
 
-## Example: `needs/test` comment
+## Example: `needs/tests` comment
 
 ```markdown
 ## Test Plan
@@ -64,4 +64,4 @@ Criteria solid; touch points are docs + maybe BookStack. Propose **2** points, s
 | 553-0003 | Open coexistence / Drive notes | UI vs Drive sync roles are clear | | |
 ```
 
-On approval: post comment, move `needs/test` → `needs/approval`.
+On approval: post comment, move `needs/tests` → `needs/approval`.

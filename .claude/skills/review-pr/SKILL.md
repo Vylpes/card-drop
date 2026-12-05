@@ -70,7 +70,7 @@ Use **user-forgejo**:
 2. `list_pr_reviews` — prior reviews; detect already-reviewed vs re-request
 3. `get_pr_diff` and/or `list_pr_files` — changed files
 4. `list_pr_commits` when history matters
-5. Optionally `get_issue` for linked `Fixes #n` / criteria
+5. Optionally `get_issue` for the linked issue (`Refs #n`) / criteria
 
 If huge diff (lockfiles, generated assets): summarize those paths; focus review on hand-written source. Say what you skipped.
 
@@ -83,6 +83,7 @@ Check for:
 - Security and data-handling footguns
 - Breakage of registry/handlers patterns (`docs/development.md`) when touching bot wiring
 - CI-relevant risk: would `yarn lint` / `yarn test` / `yarn build` likely fail?
+- Ticket links: a closing keyword (`Fixes`/`Closes`/`Resolves` #n) would auto-close the issue on merge, before testing/UAT. Always point it out and ask for `Refs #n` instead (non-blocking note)
 
 Keep inline comments rare — only for concrete line-level blockers or high-value pointers. Prefer summarizing in the review body unless an inline note clearly helps.
 
@@ -135,4 +136,4 @@ Read MCP tool schemas before calling.
 ## Additional resources
 
 - Examples: [examples.md](examples.md)
-- Development self-checks (own PRs): `.cursor/skills/develop-issue/SKILL.md`
+- Development self-checks (own PRs): `.claude/skills/develop-issue/SKILL.md`

@@ -12,7 +12,7 @@
 2. `step/todo` → `step/doing`
 3. Branch: `cursor/528-effects-unclaimed-docs` from `origin/release/…`
 4. Edit `docs/effects.md` only; extend CHANGELOG; run lint if needed
-5. Open draft PR → `release/…` with `Fixes #528`
+5. Open draft PR → `release/…` with `Refs #528` (template's `Fixes #` line replaced — the issue must stay open for testing/UAT)
 6. When ready: undraft PR, `step/doing` → `step/review`, stop for human approve
 
 ---
@@ -26,14 +26,14 @@ Do **not** implement. If the human linked it anyway, confirm blocker still appli
 
 ---
 
-## Example: `step/test` after human approval
+## Example: `step/testing` after human approval
 
-Issue has a planning **Test Plan** comment. PR is merged or still open per human process; label is `step/test`.
+Issue has a planning **Test Plan** comment. PR is merged or still open per human process; label is `step/testing`.
 
 1. Run `yarn lint`, `yarn test`, `yarn build`
 2. Execute manual rows from the test-plan comment against criteria
-3. **Pass:** comment results → `step/test` → `step/uat`
-4. **Fail:** comment failure notes → `step/test` → `step/todo` (human or a later develop pass fixes)
+3. **Pass:** comment results → `step/testing` → `step/uat`
+4. **Fail:** comment failure notes → `step/testing` → `step/todo` (human or a later develop pass fixes)
 
 ---
 
