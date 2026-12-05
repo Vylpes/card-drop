@@ -1,18 +1,26 @@
 ---
 name: plan-issue
 description: >-
-  Advances a Forgejo issue one step through the planning cycle (needs/criteria →
-  needs/estimate → needs/test → needs/approval). Explores the codebase, drafts
-  the step outcome, raises question comments when blocked, and updates the issue
-  after approval. Use when the user points at a needs/* ticket, asks to plan an
+  Advances a Forgejo issue through the planning cycle (needs/criteria →
+  needs/estimate → needs/tests → needs/approval). Explores the codebase, drafts
+  each step outcome, assigns the ticket to the user, moves needs/* labels as each
+  approved step lands, and raises question comments when blocked. Use when the user points at a needs/* ticket, asks to plan an
   issue, progress criteria/estimate/test, or run the planning runner manually.
 ---
 
 # Plan Issue
 
-Manual counterpart to the **Forgejo planning runner**. Progress **one** `needs/*` step on a user-specified issue. **No implementation, branches, or PRs.**
+Manual counterpart to the **Forgejo planning runner**. Progress a user-specified issue up the `needs/*` ladder, one approved step at a time, until it reaches `needs/approval` or gets blocked. **No implementation, branches, or PRs.**
 
-**Do not mutate Forgejo until the user approves the draft** (except posting a `question` comment when you must stop for answers — still show the questions in chat first).
+**Do not mutate Forgejo content until the user approves the draft.** There are two exceptions. First, assigning the ticket to the user at pickup. Second, posting a `question` comment when you must stop for answers (still show the questions in chat first).
+
+## Ticket ownership + live status
+
+When the user points you at a ticket and it is in scope:
+
+1. **Assign it to the user at pickup.** `get_authenticated_user` → `login`. If that login is not already in `assignees`, `edit_issue` with `assignees` = existing assignees + login (never drop existing assignees).
+2. **Keep `needs/*` live.** As soon as a step's draft is approved and applied, move the label to the next rung. Don't batch label moves or wait for the end of the session. Then go straight on to drafting the next step. The ticket should always show the step currently being worked on.
+3. **Stop conditions.** Stop advancing when you reach `needs/approval`, when you raise questions (add `question`), or when the user says to stop.
 
 ## Inputs
 
@@ -29,8 +37,8 @@ Only one `needs/*` label at a time (`exclusive`). Never skip ahead.
 | Current | Work | On success | If unclear |
 |---------|------|------------|------------|
 | `needs/criteria` | Flesh out acceptance criteria in the issue body | → `needs/estimate` | Comment questions, add `question`, **stop** |
-| `needs/estimate` | Set story points; justify briefly in chat | → `needs/test` | → back to `needs/criteria` |
-| `needs/test` | Comment a QA test script vs the criteria | → `needs/approval` | → back to `needs/criteria` |
+| `needs/estimate` | Set story points; justify briefly in chat | → `needs/tests` | → back to `needs/criteria` |
+| `needs/tests` | Comment a QA test script vs the criteria | → `needs/approval` | → back to `needs/criteria` |
 | `needs/approval` | **Stop.** Never remove this label | — | Human removes it when work may begin |
 
 ## Workflow
@@ -42,8 +50,8 @@ Task Progress:
 - [ ] Step 3: Explore codebase (criteria / estimate / test)
 - [ ] Step 4: Draft the step outcome
 - [ ] Step 5: Present draft (and questions if any)
-- [ ] Step 6: Apply on Forgejo after approval
-- [ ] Step 7: Report back
+- [ ] Step 6: Apply on Forgejo after approval (advance needs/* immediately)
+- [ ] Step 7: Loop to Step 3 for the next rung, or report back
 ```
 
 ### Step 1: Resolve issue reference
@@ -59,7 +67,7 @@ git remote get-url origin
 
 Use **user-forgejo**:
 
-1. `get_issue` — title, body, labels, milestone
+1. `get_issue` — title, body, labels, milestone, assignees
 2. `list_issue_comments` — prior Q&A and test plans
 3. Fetch linked issues (`Epic: #543`, etc.) when they inform criteria
 4. Read `.forgejo/ISSUE_TEMPLATE.md` for body layout
@@ -67,6 +75,8 @@ Use **user-forgejo**:
 If there is **no** `needs/*` label, stop and say this skill is for planning only (use `triage-issue` for idea/epic/investigation/spike/alert/incident).
 
 If `question` is present and comments show unanswered agent questions, **stop** — wait for the human reply (or continue only if they answered in chat / comments).
+
+Once confirmed in scope (has a `needs/*` other than `needs/approval`), **assign the ticket to the authenticated user now** (see *Ticket ownership*). This happens before drafting and doesn't need approval.
 
 ### Step 3: Explore codebase
 
@@ -102,7 +112,7 @@ See [examples.md](examples.md).
 
 Propose story points for the `Story Points:` field (Fibonacci-style: 1, 2, 3, 5, 8, …). Short rationale in chat from scope + codebase touch points. If criteria are too vague to estimate, draft a move **back** to `needs/criteria` instead.
 
-#### `needs/test`
+#### `needs/tests`
 
 Draft an issue **comment** (not a repo commit) with a manual QA table derived from acceptance criteria:
 
@@ -135,27 +145,32 @@ Label helpers:
 - Current `needs/*` id: from `get_issue.labels`
 - Target id: from another issue with that label (`list_issues` + `labels` filter) or from labels already seen this session
 - `needs/*` are exclusive — still `remove_issue_label` (old) then `add_issue_labels` (new) for clarity
-- Known External org ids (verify if missing): `needs/criteria` 292, `needs/estimate` 293, `question` 322
+- Known External org ids (verify if missing): `needs/criteria` 292, `needs/estimate` 293, `needs/tests` 294, `needs/approval` 291, `question` 288
+- Apply the label move **in the same pass** as the body edit or comment. Never leave the issue with updated content but the old `needs/*` label. Afterwards, check that exactly one `needs/*` is present.
 
 Actions by step:
 
 | Step | Mutate |
 |------|--------|
 | criteria → estimate | `edit_issue` full body; remove `needs/criteria`; add `needs/estimate`; remove `question` if present and resolved |
-| estimate → test | `edit_issue` with Story Points filled; remove `needs/estimate`; add `needs/test` |
+| estimate → test | `edit_issue` with Story Points filled; remove `needs/estimate`; add `needs/tests` |
 | estimate → criteria | remove `needs/estimate`; add `needs/criteria`; comment why |
-| test → approval | `create_issue_comment` with test plan; remove `needs/test`; add `needs/approval` |
-| test → criteria | remove `needs/test`; add `needs/criteria`; comment why |
+| test → approval | `create_issue_comment` with test plan; remove `needs/tests`; add `needs/approval` |
+| test → criteria | remove `needs/tests`; add `needs/criteria`; comment why |
 | approval | no label changes |
 
 `edit_issue` replaces the entire body — reconstruct fully.
 
-Do not change title, assignees, milestone, or `type/*` unless asked.
+Do not change title, milestone, or `type/*` unless asked. Assignees: only *add* the authenticated user at pickup. Never remove anyone.
 
-### Step 7: Report back
+### Step 7: Continue or report back
 
-- Issue URL
-- What changed (body / comment / labels)
+If the new label is `needs/estimate` or `needs/tests` (forward progress), go straight back to Step 3 for that rung and present the next draft. Each rung still needs its own approval.
+
+Stop and report when you reach `needs/approval`, when the step moved *back* to `needs/criteria` (show why), when questions were raised, or when the user says to stop:
+
+- Issue URL + current `needs/*` + assignee
+- What changed at each rung (body / comment / labels)
 - Next step for the human (e.g. reply to questions, or remove `needs/approval` then use `develop-issue`)
 
 ## MCP tools
@@ -167,6 +182,7 @@ Do not change title, assignees, milestone, or `type/*` unless asked.
 | Update body | `edit_issue` |
 | Labels | `add_issue_labels`, `remove_issue_label` |
 | Find label ids | `list_issues` with `labels` filter |
+| Assign | `get_authenticated_user`, `edit_issue` (`assignees`) |
 
 Read MCP tool schemas before calling.
 

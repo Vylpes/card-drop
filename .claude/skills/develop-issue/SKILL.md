@@ -2,10 +2,10 @@
 name: develop-issue
 description: >-
   Implements an approved Forgejo issue through the development cycle (step/todo →
-  step/doing → step/review → step/test → step/uat): branches from release/hotfix
-  into cursor/*, codes against acceptance criteria, opens a WIP PR, and advances
-  step/* labels. Use when the user points at a bug/defect/dependencies/story/change
-  ticket, asks to develop/implement an issue, or run the development runner manually.
+  step/doing → step/review → step/testing → step/uat): branches from release/hotfix
+  into cursor/*, assigns the ticket to the user, codes against acceptance criteria,
+  opens a WIP PR, and moves step/* labels live as work progresses. Use when the
+  user points at a bug/defect/dependencies/story/change ticket, asks to develop/implement an issue, or run the development runner manually.
 ---
 
 # Develop Issue
@@ -44,6 +44,14 @@ Only when there is **no** `needs/*` label and the issue has one of:
 
 If there is no `step/*` but the type is in scope and planning is done (no `needs/*`), treat as **`step/todo`** and add that label when picking up.
 
+## Ticket ownership + live status
+
+When the user points you at a ticket and it is in scope:
+
+1. **Assign it to the user.** `get_authenticated_user` → `login`. If that login is not already in `assignees`, `edit_issue` with `assignees` = existing assignees + login (never drop existing assignees). Do this at pickup, before any code changes.
+2. **Keep `step/*` live.** Update the label **at the moment** each transition happens (pickup, PR ready, test pass/fail, blocked). Don't save label changes for the end of the session. The ticket should always show what is actually happening right now.
+3. **Confirm each change.** After each label change, check the result of `add_issue_labels` (or `get_issue`) to be sure exactly one `step/*` is present.
+
 ## Development ladder
 
 Only one `step/*` label at a time (`exclusive`).
@@ -53,7 +61,7 @@ Only one `step/*` label at a time (`exclusive`).
 | `step/todo` | Pick up; start implementation | → `step/doing` | Comment, add `blocked`, **stop** |
 | `step/doing` | Implement on `cursor/*`; open/update WIP PR | → `step/review` when ready for human | Comment, add `blocked`, **stop** |
 | `step/review` | Self-check WIP; mark PR **ready** for human. **Never approve your own PR.** | Human advances the issue | Fix on branch; keep WIP if not ready |
-| `step/test` | Run project checks + issue test plan vs criteria | Pass → `step/uat`; fail → `step/todo` + failure notes comment | — |
+| `step/testing` | Run project checks + issue test plan vs criteria | Pass → `step/uat`; fail → `step/todo` + failure notes comment | — |
 | `step/uat` | **Stop.** Leave for human | — | Human closes or sends back to `step/todo` |
 
 ## Workflow
@@ -89,6 +97,8 @@ Use **user-forgejo**:
 
 Redirect if out of scope (see above). If criteria are missing or the work is unclear after reading body + comments: comment, add `blocked`, **stop** — do not invent scope.
 
+Once confirmed in scope, **pick up immediately**: assign the ticket to the authenticated user (see *Ticket ownership*), and if the current label is `step/todo` (or no `step/*`), move it to `step/doing` now, before branching. If you are resuming at `step/doing` or `step/testing`, leave the label as it is and just make sure the ticket is assigned.
+
 ### Step 3: Branching
 
 | Situation | Base | Working branch |
@@ -108,7 +118,7 @@ git checkout -B cursor/{index}-{short-slug} origin/release/X.Y.Z   # or hotfix/*
 
 ### Step 4: Implement
 
-1. Move `step/todo` → `step/doing` when starting (remove old exclusive `step/*`, add new).
+1. Confirm the issue is already on `step/doing` (set in Step 2). If you get blocked partway through, comment, add `blocked`, and stop at once. Leave `step/doing` in place.
 2. Implement against acceptance criteria / reported vs expected behaviour.
 3. Follow repo patterns (`docs/development.md`, registry, tests under `tests/`, CHANGELOG when user-facing).
 4. Keep scope tight — no drive-by refactors.
@@ -124,15 +134,16 @@ yarn test
 yarn build
 ```
 
-For `step/test`, also walk the issue’s QA test-plan comment (from planning) and note pass/fail in an issue comment.
+For `step/testing`, also walk the issue’s QA test-plan comment (from planning) and note pass/fail in an issue comment. Then move the label straight away: pass → `step/uat`, fail → `step/todo`.
 
 ### Step 6: PR + labels
 
 **PR**
 
 - Head: `cursor/{index}-{short-slug}` → base: the `release/*` or `hotfix/*` used
-- Title: concise; include `(#{index})` or `Fixes #{index}` per project habit
-- Body: use `.forgejo/PULL_REQUEST_TEMPLATE.md`; link the issue; summarize changes + how tested
+- Title: concise; include `(#{index})`
+- Body: use `.forgejo/PULL_REQUEST_TEMPLATE.md`; summarize changes + how tested
+- **Never auto-close the ticket.** The issue must stay open after merge so it can go through `step/testing` and `step/uat`. Link it with a non-closing reference such as `Refs #{index}`. Never put a closing keyword before the issue number, in the title, body or commit messages. Forgejo's closing keywords are `close`, `closes`, `closed`, `fix`, `fixes`, `fixed`, `resolve`, `resolves` and `resolved`, in any case. The PR template's `Fixes # (issue)` line must be **replaced** with `Refs #{index}`, not filled in.
 - Open as **draft / WIP** while in `step/doing`
 - When moving to `step/review`: mark the PR **ready** (undraft). Self-review in chat/PR description; **do not** submit an Approve review on your own PR
 - `create_pull_request` / `edit_pull_request` via **user-forgejo**; do not merge
@@ -141,22 +152,22 @@ For `step/test`, also walk the issue’s QA test-plan comment (from planning) an
 
 | Transition | Mutate |
 |------------|--------|
-| pickup | remove `step/todo` (or add if missing); add `step/doing`; remove `blocked` if unblocking |
-| ready for human | remove `step/doing`; add `step/review` |
-| test pass | remove `step/test`; add `step/uat` |
-| test fail | remove `step/test`; add `step/todo`; comment failure notes |
+| pickup | assign to authenticated user; remove `step/todo` (if present); add `step/doing`; remove `blocked` if unblocking |
+| ready for human | right after the PR is undrafted: remove `step/doing`; add `step/review` |
+| test pass | remove `step/testing`; add `step/uat` |
+| test fail | remove `step/testing`; add `step/todo`; comment failure notes |
 | unclear work | keep or set `step/todo` / `step/doing` as appropriate; add `blocked`; comment |
 
-Resolve label ids from `get_issue.labels` or `list_issues` + `labels` filter. Known External ids (verify if missing): `step/todo` 319, `step/uat` 320, `blocked` 290.
+Resolve label ids from `get_issue.labels` or `list_issues` + `labels` filter. Known External org ids (verify if missing): `step/todo` 319, `step/doing` 316, `step/review` 317, `step/testing` 318, `step/uat` 320, `blocked` 290.
 
-Do not change `type/*`, milestone, or title unless asked. Do not remove `needs/approval` (planning owns that; develop issues should not have `needs/*`).
+Do not change `type/*`, milestone, or title unless asked. Assignees: only *add* the authenticated user. Never remove anyone. Do not remove `needs/approval` (planning owns that; develop issues should not have `needs/*`).
 
 ### Step 7: Report back
 
 - Issue URL + current `step/*`
 - Branch name + PR URL
 - What was implemented / verified
-- What the human must do next (approve PR, move `step/review` → `step/test`, UAT, or answer a blocker)
+- What the human must do next (approve PR, move `step/review` → `step/testing`, UAT, or answer a blocker)
 
 ## MCP tools
 
@@ -165,6 +176,7 @@ Do not change `type/*`, milestone, or title unless asked. Do not remove `needs/a
 | Fetch issue | `get_issue`, `list_issue_comments` |
 | Comment | `create_issue_comment` |
 | Labels | `add_issue_labels`, `remove_issue_label` |
+| Assign | `get_authenticated_user`, `edit_issue` (`assignees`) |
 | PRs | `create_pull_request`, `edit_pull_request`, `get_pull_request`, `list_pull_requests` |
 
 Read MCP tool schemas before calling. Git for branch/commit/push; Forgejo MCP for issue/PR metadata.
@@ -174,6 +186,6 @@ Read MCP tool schemas before calling. Git for branch/commit/push; Forgejo MCP fo
 - Examples: [examples.md](examples.md)
 - PR template: `.forgejo/PULL_REQUEST_TEMPLATE.md`
 - Dev patterns: `docs/development.md`
-- Planning: `.cursor/skills/plan-issue/SKILL.md`
-- Triage: `.cursor/skills/triage-issue/SKILL.md`
-- Human PR review (not your own Approve): `.cursor/skills/review-pr/SKILL.md`
+- Planning: `.claude/skills/plan-issue/SKILL.md`
+- Triage: `.claude/skills/triage-issue/SKILL.md`
+- Human PR review (not your own Approve): `.claude/skills/review-pr/SKILL.md`

@@ -2,8 +2,9 @@
 name: triage-issue
 description: >-
   Triages Forgejo idea, epic, investigation, spike, alert, or incident issues:
-  explores the codebase, asks clarifying questions, proposes follow-on epics or
-  stories, and creates unassigned needs/criteria tickets after approval. Use when
+  assigns the ticket to the user, explores the codebase, asks clarifying questions,
+  proposes follow-on epics or stories, and creates unassigned needs/criteria
+  tickets after approval. Use when
   the user points at a triage-type ticket, asks to break down an epic/idea, spawn
   stories, or run the triage runner manually.
 ---
@@ -12,7 +13,13 @@ description: >-
 
 Manual counterpart to the **Forgejo triage runner**. Work a user-specified triage issue: clarify, propose structure, and optionally create follow-on tickets. **No implementation PRs.**
 
-**Do not create or edit issues until the user approves the proposal.**
+**Do not create or edit issues until the user approves the proposal.** There are two exceptions. First, assigning the triaged ticket to the user at pickup. Second, the `question` label when you stop for answers.
+
+## Ticket ownership + live status
+
+- **Assign the triaged ticket to the user at pickup.** `get_authenticated_user` → `login`. If that login is not already in `assignees`, `edit_issue` with `assignees` = existing assignees + login (never drop existing assignees).
+- **Status labels.** Triage tickets don't sit on the `needs/*` / `step/*` ladders, so don't add those to the parent. Keep `question` up to date as you go: add it as soon as blocking questions are posted, and remove it once they're answered and the proposal is applied.
+- **Children stay unassigned.** Create them with `needs/criteria` + `type/*` and no assignees. They get picked up (and assigned) later through `plan-issue`.
 
 ## Inputs
 
@@ -67,6 +74,8 @@ Use **user-forgejo**:
 
 If `needs/*` present → stop, suggest `plan-issue`.  
 If not a triage `type/*` → stop with a short explanation.
+
+Once confirmed in scope, **assign the ticket to the authenticated user now** (see *Ticket ownership*).
 
 ### Step 3: Explore
 
@@ -128,14 +137,15 @@ If only questions: after approval of question text, comment on the parent and ad
 1. `create_issue_comment` on the parent with findings / plan / links as appropriate
 2. For each approved child: `create_issue` with title, body, labels (`needs/criteria` + type), milestone; **no assignees**
 3. Optionally update the parent body task list with new `#n` links (`edit_issue`) when that matches existing epic style
-4. Resolve label ids from `get_issue.labels` on examples or `list_issues` + `labels` filter  
-   Known External ids: `needs/criteria` 292, `type/story` 304, `type/epic` 300, `type/idea` 301, `question` 322
+4. If `question` was on the parent and is now resolved, `remove_issue_label` it
+5. Resolve label ids from `get_issue.labels` on examples or `list_issues` + `labels` filter  
+   Known External ids: `needs/criteria` 292, `type/story` 304, `type/epic` 300, `type/idea` 301, `question` 288
 
 Do not merge, branch, or implement.
 
 ### Step 7: Report back
 
-- Parent URL
+- Parent URL + assignee
 - Comment URL if posted
 - New issue URLs
 - Reminder: children stay unassigned with `needs/criteria` until someone assigns them for `plan-issue`
@@ -149,6 +159,7 @@ Do not merge, branch, or implement.
 | Create | `create_issue` |
 | Edit parent | `edit_issue` |
 | Labels | `add_issue_labels`, `remove_issue_label` |
+| Assign | `get_authenticated_user`, `edit_issue` (`assignees`) |
 
 Read MCP tool schemas before calling.
 
@@ -156,5 +167,5 @@ Read MCP tool schemas before calling.
 
 - Examples: [examples.md](examples.md)
 - Template: `.forgejo/ISSUE_TEMPLATE.md`
-- Planning follow-up: `.cursor/skills/plan-issue/SKILL.md`
-- Implementation follow-up: `.cursor/skills/develop-issue/SKILL.md`
+- Planning follow-up: `.claude/skills/plan-issue/SKILL.md`
+- Implementation follow-up: `.claude/skills/develop-issue/SKILL.md`
