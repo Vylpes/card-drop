@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.11.0
 
 ### New Features
 - `/inventory` can be sorted by card id, name, or type (#278)
