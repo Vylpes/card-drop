@@ -85,4 +85,5 @@ jobs:
           && docker compose up -d \
           && sleep 10 \
           && yarn run db:up \
-          && pm2 start --name card-drop_stage dist/bot.js
+          && pm2 start --name card-drop_stage dist/bot.js \
+          && pm2 save
