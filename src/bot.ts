@@ -4,6 +4,7 @@ import { IntentsBitField } from "discord.js";
 import Registry from "./registry";
 import { existsSync } from "fs";
 import { ExecException, exec } from "child_process";
+import AppLogger from "./client/appLogger";
 
 dotenv.config({ quiet: true });
 
@@ -28,6 +29,18 @@ const requiredConfigs: string[] = [
 requiredConfigs.forEach(config => {
     if (!process.env[config]) {
         throw `${config} is required in .env`;
+    }
+});
+
+// Backstop: log unhandled promise rejections instead of letting Node exit the process.
+// Handlers should catch their own errors; anything reaching here is a bug worth fixing.
+process.on("unhandledRejection", (reason: unknown) => {
+    const message = `Unhandled promise rejection: ${reason instanceof Error ? reason.stack : String(reason)}`;
+
+    if (AppLogger.Logger) {
+        AppLogger.LogError("Process", message);
+    } else {
+        console.error(message);
     }
 });
 

@@ -21,6 +21,10 @@
 - Upgrade TypeORM from 0.3 to 1.x; MySQL driver switched from `mysql` to `mysql2` (required by TypeORM 1.x) (#562)
 - Added Forgejo issue templates (#484)
 
+### Bug Fixes
+- A missing card image no longer crashes the bot: `/id`, drops, rerolls, multidrops and `/view` reply with a "card's image is unavailable" message and log the missing path (#586)
+- Command, button and dropdown dispatchers now await handlers, so async errors are caught and the user gets an error reply instead of the process exiting; unhandled rejections are logged as a backstop (#586)
+
 ### Documentation
 - Added `copilot-instructions.md` for AI-assisted development (#472)
 

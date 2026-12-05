@@ -1,12 +1,12 @@
-import { AttachmentBuilder, ChatInputCommandInteraction, SlashCommandBuilder } from "discord.js";
+import { ChatInputCommandInteraction, SlashCommandBuilder } from "discord.js";
 import { Command } from "../../type/command";
-import { readFileSync } from "fs";
 import Inventory from "../../database/entities/app/Inventory";
 import { v4 } from "uuid";
 import { CoreClient } from "../../client/client";
-import path from "path";
 import DropEmbedHelper from "../../helpers/DropHelpers/DropEmbedHelper";
 import AppLogger from "../../client/appLogger";
+import CardImageHelper from "../../helpers/CardImageHelper";
+import ErrorMessages from "../../constants/ErrorMessages";
 
 export default class Dropnumber extends Command {
     constructor() {
@@ -43,17 +43,14 @@ export default class Dropnumber extends Command {
         await interaction.deferReply();
 
     try {
-        const files = [];
-        let imageFileName = "";
+        const cardImage = CardImageHelper.GetCardImage(card.path);
 
-        if (!(card.path.startsWith("http://") || card.path.startsWith("https://"))) {
-            const image = readFileSync(path.join(process.env.DATA_DIR!, "cards", card.path));
-            imageFileName = card.path.split("/").pop()!;
-
-            const attachment = new AttachmentBuilder(image, { name: imageFileName });
-
-            files.push(attachment);
+        if (!cardImage) {
+            await interaction.editReply(ErrorMessages.CardImageUnavailable);
+            return;
         }
+
+        const { files, imageFileName } = cardImage;
 
         const series = CoreClient.Cards
             .find(x => x.cards.includes(card))!;

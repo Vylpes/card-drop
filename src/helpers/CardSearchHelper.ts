@@ -2,11 +2,10 @@ import {ActionRowBuilder, AttachmentBuilder, ButtonBuilder, ButtonStyle, EmbedBu
 import Fuse from "fuse.js";
 import {CoreClient} from "../client/client.js";
 import Inventory from "../database/entities/app/Inventory.js";
-import {readFileSync} from "fs";
-import path from "path";
 import AppLogger from "../client/appLogger.js";
 import GetCardsHelper from "./DropHelpers/GetCardsHelper.js";
 import DropEmbedHelper from "./DropHelpers/DropEmbedHelper.js";
+import CardImageHelper from "./CardImageHelper.js";
 
 interface ReturnedPage {
     embed: EmbedBuilder,
@@ -35,17 +34,11 @@ export default class CardSearchHelper {
 
         if (!card) return undefined;
 
-        const attachments = [];
-        let imageFileName = "";
+        const cardImage = CardImageHelper.GetCardImage(card.card.path);
 
-        if (!(card.card.path.startsWith("http://") || card.card.path.startsWith("https://"))) {
-            const image = readFileSync(path.join(process.env.DATA_DIR!, "cards", card.card.path));
-            imageFileName = card.card.path.split("/").pop()!;
+        if (!cardImage) return undefined;
 
-            const attachment = new AttachmentBuilder(image, { name: imageFileName });
-
-            attachments.push(attachment);
-        }
+        const { files: attachments, imageFileName } = cardImage;
 
         const inventory = await Inventory.FetchOneByCardNumberAndUserId(userid, card.card.id);
         const quantityClaimed = inventory?.Quantity ?? 0;
@@ -79,17 +72,11 @@ export default class CardSearchHelper {
             return undefined;
         }
 
-        const attachments = [];
-        let imageFileName = "";
+        const cardImage = CardImageHelper.GetCardImage(card.card.path);
 
-        if (!(card.card.path.startsWith("http://") || card.card.path.startsWith("https://"))) {
-            const image = readFileSync(path.join(process.env.DATA_DIR!, "cards", card.card.path));
-            imageFileName = card.card.path.split("/").pop()!;
+        if (!cardImage) return undefined;
 
-            const attachment = new AttachmentBuilder(image, { name: imageFileName });
-
-            attachments.push(attachment);
-        }
+        const { files: attachments, imageFileName } = cardImage;
 
         const inventory = await Inventory.FetchOneByCardNumberAndUserId(userid, card.card.id);
         const quantityClaimed = inventory?.Quantity ?? 0;
