@@ -18,6 +18,7 @@
 - Upgrade `@types/uuid` from v10 to v11 (#561)
 - Upgrade TypeScript to v7 via `@typescript/native` (side-by-side with `@typescript/typescript6` for eslint/ts-jest API) (#559)
 - Upgrade release helper `np` to v12 (`yarn release` still uses `--no-publish`; requires Node.js 22+) (#558)
+- Upgrade TypeORM from 0.3 to 1.x; MySQL driver switched from `mysql` to `mysql2` (required by TypeORM 1.x) (#562)
 - Added Forgejo issue templates (#484)
 
 ### Documentation
