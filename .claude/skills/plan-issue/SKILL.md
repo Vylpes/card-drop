@@ -1,16 +1,17 @@
 ---
 name: plan-issue
 description: >-
-  Advances a Forgejo issue through the planning cycle (needs/criteria →
+  Advances a Forgejo issue one step through the planning cycle (needs/criteria →
   needs/estimate → needs/tests → needs/approval). Explores the codebase, drafts
-  each step outcome, assigns the ticket to the user, moves needs/* labels as each
-  approved step lands, and raises question comments when blocked. Use when the user points at a needs/* ticket, asks to plan an
-  issue, progress criteria/estimate/test, or run the planning runner manually.
+  the step outcome, assigns the ticket to the user, moves the needs/* label as
+  soon as the approved step lands, and raises question comments when blocked.
+  Use when the user points at a needs/* ticket, asks to plan an issue, progress
+  criteria/estimate/test, or run the planning runner manually.
 ---
 
 # Plan Issue
 
-Manual counterpart to the **Forgejo planning runner**. Progress a user-specified issue up the `needs/*` ladder, one approved step at a time, until it reaches `needs/approval` or gets blocked. **No implementation, branches, or PRs.**
+Manual counterpart to the **Forgejo planning runner**. Progress **one** `needs/*` step per run on a user-specified issue. **No implementation, branches, or PRs.**
 
 **Do not mutate Forgejo content until the user approves the draft.** There are two exceptions. First, assigning the ticket to the user at pickup. Second, posting a `question` comment when you must stop for answers (still show the questions in chat first).
 
@@ -19,8 +20,8 @@ Manual counterpart to the **Forgejo planning runner**. Progress a user-specified
 When the user points you at a ticket and it is in scope:
 
 1. **Assign it to the user at pickup.** `get_authenticated_user` → `login`. If that login is not already in `assignees`, `edit_issue` with `assignees` = existing assignees + login (never drop existing assignees).
-2. **Keep `needs/*` live.** As soon as a step's draft is approved and applied, move the label to the next rung. Don't batch label moves or wait for the end of the session. Then go straight on to drafting the next step. The ticket should always show the step currently being worked on.
-3. **Stop conditions.** Stop advancing when you reach `needs/approval`, when you raise questions (add `question`), or when the user says to stop.
+2. **Keep `needs/*` live.** As soon as the step's draft is approved and applied, move the label to the next rung in the same pass. Don't leave it for later.
+3. **One step per run.** After that single label move, stop and report. Don't start drafting the next rung, even if it's a forward move. The user runs the skill again for the next step.
 
 ## Inputs
 
@@ -51,7 +52,7 @@ Task Progress:
 - [ ] Step 4: Draft the step outcome
 - [ ] Step 5: Present draft (and questions if any)
 - [ ] Step 6: Apply on Forgejo after approval (advance needs/* immediately)
-- [ ] Step 7: Loop to Step 3 for the next rung, or report back
+- [ ] Step 7: Report back and stop
 ```
 
 ### Step 1: Resolve issue reference
@@ -163,15 +164,13 @@ Actions by step:
 
 Do not change title, milestone, or `type/*` unless asked. Assignees: only *add* the authenticated user at pickup. Never remove anyone.
 
-### Step 7: Continue or report back
+### Step 7: Report back
 
-If the new label is `needs/estimate` or `needs/tests` (forward progress), go straight back to Step 3 for that rung and present the next draft. Each rung still needs its own approval.
-
-Stop and report when you reach `needs/approval`, when the step moved *back* to `needs/criteria` (show why), when questions were raised, or when the user says to stop:
+Stop after this one step. Don't continue to the next rung.
 
 - Issue URL + current `needs/*` + assignee
-- What changed at each rung (body / comment / labels)
-- Next step for the human (e.g. reply to questions, or remove `needs/approval` then use `develop-issue`)
+- What changed (body / comment / labels)
+- Next step for the human (e.g. run `plan-issue` again for the next rung, reply to questions, or remove `needs/approval` then use `develop-issue`)
 
 ## MCP tools
 
