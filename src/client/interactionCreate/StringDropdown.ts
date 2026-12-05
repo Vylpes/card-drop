@@ -1,6 +1,8 @@
 import {StringSelectMenuInteraction} from "discord.js";
 import {CoreClient} from "../client";
 import AppLogger from "../appLogger";
+import ErrorMessages from "../../constants/ErrorMessages";
+import ReplyWithError from "./ReplyWithError";
 
 export default class StringDropdown {
     public static async onStringDropdownSelected(interaction: StringSelectMenuInteraction) {
@@ -12,12 +14,12 @@ export default class StringDropdown {
         }
 
         try {
-            item.Event.execute(interaction);
+            await item.Event.execute(interaction);
         } catch (e) {
             AppLogger.LogError("StringDropdown", `Error occurred while executing event: ${interaction.customId}`);
-            AppLogger.LogError("StringDropdown", e as string);
+            AppLogger.CatchError("StringDropdown", e);
 
-            await interaction.reply("An error occurred while executing the event");
+            await ReplyWithError(interaction, "StringDropdown", ErrorMessages.GenericEventError);
         }
     }
 }

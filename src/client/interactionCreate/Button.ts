@@ -1,6 +1,8 @@
 import { ButtonInteraction } from "discord.js";
 import { CoreClient } from "../client";
 import AppLogger from "../appLogger";
+import ErrorMessages from "../../constants/ErrorMessages";
+import ReplyWithError from "./ReplyWithError";
 
 export default class Button {
     public static async onButtonClicked(interaction: ButtonInteraction) {
@@ -12,12 +14,12 @@ export default class Button {
         }
 
         try {
-            item.Event.execute(interaction);
+            await item.Event.execute(interaction);
         } catch (e) {
             AppLogger.LogError("Button", `Error occurred while executing event: ${interaction.customId}`);
-            AppLogger.LogError("Button", e as string);
+            AppLogger.CatchError("Button", e);
 
-            await interaction.reply("An error occurred while executing the event");
+            await ReplyWithError(interaction, "Button", ErrorMessages.GenericEventError);
         }
     }
 }

@@ -1,4 +1,4 @@
-import { AttachmentBuilder, ChatInputCommandInteraction, SlashCommandBuilder } from "discord.js";
+import { ChatInputCommandInteraction, SlashCommandBuilder } from "discord.js";
 import { Command } from "../type/command";
 import { CoreClient } from "../client/client";
 import ErrorMessages from "../constants/ErrorMessages";
@@ -6,12 +6,11 @@ import Config from "../database/entities/app/Config";
 import AppLogger from "../client/appLogger";
 import User from "../database/entities/app/User";
 import CardConstants from "../constants/CardConstants";
-import { readFileSync } from "fs";
-import path from "path";
 import Inventory from "../database/entities/app/Inventory";
 import GetCardsHelper from "../helpers/DropHelpers/GetCardsHelper";
 import MultidropEmbedHelper from "../helpers/DropHelpers/MultidropEmbedHelper";
 import MultidropRecord from "../database/entities/app/Multidrop";
+import CardImageHelper from "../helpers/CardImageHelper";
 
 export default class Multidrop extends Command {
     constructor() {
@@ -66,17 +65,14 @@ export default class Multidrop extends Command {
         await interaction.deferReply();
 
         try {
-            const files = [];
-            let imageFileName = "";
+            const cardImage = CardImageHelper.GetCardImage(randomCard.card.path);
 
-            if (!(randomCard.card.path.startsWith("http://") || randomCard.card.path.startsWith("https://"))) {
-                const image = readFileSync(path.join(process.env.DATA_DIR!, "cards", randomCard.card.path));
-                imageFileName = randomCard.card.path.split("/").pop()!;
-
-                const attachment = new AttachmentBuilder(image, { name: imageFileName });
-
-                files.push(attachment);
+            if (!cardImage) {
+                await interaction.editReply(ErrorMessages.CardImageUnavailable);
+                return;
             }
+
+            const { files, imageFileName } = cardImage;
 
             const inventory = await Inventory.FetchOneByCardNumberAndUserId(interaction.user.id, randomCard.card.id);
             const quantityClaimed = inventory ? inventory.Quantity : 0;

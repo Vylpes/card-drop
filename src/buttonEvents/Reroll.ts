@@ -1,11 +1,9 @@
-import { AttachmentBuilder, ButtonInteraction } from "discord.js";
+import { ButtonInteraction } from "discord.js";
 import { ButtonEvent } from "../type/buttonEvent";
-import { readFileSync } from "fs";
 import { v4 } from "uuid";
 import { CoreClient } from "../client/client";
 import Inventory from "../database/entities/app/Inventory";
 import Config from "../database/entities/app/Config";
-import path from "path";
 import AppLogger from "../client/appLogger";
 import User from "../database/entities/app/User";
 import CardConstants from "../constants/CardConstants";
@@ -13,6 +11,8 @@ import GetCardsHelper from "../helpers/DropHelpers/GetCardsHelper";
 import DropEmbedHelper from "../helpers/DropHelpers/DropEmbedHelper";
 import {DropResult} from "../contracts/SeriesMetadata";
 import {GetSacrificeAmount} from "../constants/CardRarity";
+import CardImageHelper from "../helpers/CardImageHelper";
+import ErrorMessages from "../constants/ErrorMessages";
 
 export default class Reroll extends ButtonEvent {
     public override async execute(interaction: ButtonInteraction) {
@@ -88,17 +88,14 @@ export default class Reroll extends ButtonEvent {
         await interaction.deferReply();
 
         try {
-            const files = [];
-            let imageFileName = "";
+            const cardImage = CardImageHelper.GetCardImage(randomCard.card.path);
 
-            if (!(randomCard.card.path.startsWith("http://") || randomCard.card.path.startsWith("https://"))) {
-                const image = readFileSync(path.join(process.env.DATA_DIR!, "cards", randomCard.card.path));
-                imageFileName = randomCard.card.path.split("/").pop()!;
-
-                const attachment = new AttachmentBuilder(image, { name: imageFileName });
-
-                files.push(attachment);
+            if (!cardImage) {
+                await interaction.editReply(ErrorMessages.CardImageUnavailable);
+                return;
             }
+
+            const { files, imageFileName } = cardImage;
 
             const inventory = await Inventory.FetchOneByCardNumberAndUserId(interaction.user.id, randomCard.card.id);
             const quantityClaimed = inventory ? inventory.Quantity : 0;
