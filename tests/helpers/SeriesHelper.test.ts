@@ -107,7 +107,7 @@ describe("GenerateSeriesListPage", () => {
             { CardNumber: "card3", Quantity: 1 },
             { CardNumber: "card4", Quantity: 1 },
             { CardNumber: "card5", Quantity: 1 },
-            { CardNumber: "card6", Quantity: 1 },
+            { CardNumber: "card6", Quantity: 1 }
         ]);
 
         // Act
@@ -122,10 +122,10 @@ describe("GenerateSeriesListPage", () => {
     test("GIVEN empty card catalog, EXPECT 0% without division errors", async () => {
         // Arrange
         CoreClient.Cards = [
-            { id: 1, name: "Empty", cards: [] },
+            { id: 1, name: "Empty", cards: [] }
         ];
         (Inventory.FetchAllByUserId as jest.Mock).mockResolvedValue([
-            { CardNumber: "orphan", Quantity: 1 },
+            { CardNumber: "orphan", Quantity: 1 }
         ]);
 
         // Act
@@ -213,7 +213,7 @@ describe("GenerateSeriesListPage", () => {
             { CardNumber: "card2", Quantity: 1 },
             { CardNumber: "card3", Quantity: 1 },
             { CardNumber: "card4", Quantity: 1 },
-            { CardNumber: "card5", Quantity: 1 },
+            { CardNumber: "card5", Quantity: 1 }
         ]);
 
         // Act
@@ -235,7 +235,7 @@ describe("GenerateSeriesListPage", () => {
     test("GIVEN unclaimed filter and quantity zero inventory, EXPECT series still treated as unclaimed", async () => {
         // Arrange
         (Inventory.FetchAllByUserId as jest.Mock).mockResolvedValue([
-            { CardNumber: "card6", Quantity: 0 },
+            { CardNumber: "card6", Quantity: 0 }
         ]);
 
         // Act
@@ -254,7 +254,7 @@ describe("GenerateSeriesListPage", () => {
             { CardNumber: "card3", Quantity: 1 },
             { CardNumber: "card4", Quantity: 1 },
             { CardNumber: "card5", Quantity: 1 },
-            { CardNumber: "card6", Quantity: 1 },
+            { CardNumber: "card6", Quantity: 1 }
         ]);
 
         // Act
@@ -303,8 +303,8 @@ describe("GenerateSeriesListPage", () => {
                 id: i,
                 name: `Series ${i}`,
                 cards: [
-                    { id: `card${i}`, name: `Card ${i}`, type: CardRarity.Bronze, path: `path${i}` },
-                ],
+                    { id: `card${i}`, name: `Card ${i}`, type: CardRarity.Bronze, path: `path${i}` }
+                ]
             });
         }
         CoreClient.Cards = manySeries;
@@ -328,8 +328,8 @@ describe("GenerateSeriesListPage", () => {
                 id: i,
                 name: `Series ${i}`,
                 cards: [
-                    { id: `card${i}`, name: `Card ${i}`, type: CardRarity.Bronze, path: `path${i}` },
-                ],
+                    { id: `card${i}`, name: `Card ${i}`, type: CardRarity.Bronze, path: `path${i}` }
+                ]
             });
         }
         CoreClient.Cards = manySeries;
@@ -338,7 +338,7 @@ describe("GenerateSeriesListPage", () => {
             { CardNumber: "card2", Quantity: 1 },
             { CardNumber: "card3", Quantity: 1 },
             { CardNumber: "card4", Quantity: 1 },
-            { CardNumber: "card5", Quantity: 1 },
+            { CardNumber: "card5", Quantity: 1 }
         ]);
 
         // Act
@@ -404,7 +404,7 @@ describe("GenerateSeriesViewPage", () => {
 
     test("GIVEN partial series claims, EXPECT view title shows rounded percent", async () => {
         (Inventory.FetchAllByUserId as jest.Mock).mockResolvedValue([
-            { CardNumber: "card1", Quantity: 2 },
+            { CardNumber: "card1", Quantity: 2 }
         ]);
 
         const result = await SeriesHelper.GenerateSeriesViewPage(1, 0, "userId");
@@ -417,7 +417,7 @@ describe("GenerateSeriesViewPage", () => {
     test("GIVEN all series cards claimed, EXPECT view title shows 100% complete", async () => {
         (Inventory.FetchAllByUserId as jest.Mock).mockResolvedValue([
             { CardNumber: "card1", Quantity: 1 },
-            { CardNumber: "card2", Quantity: 3 },
+            { CardNumber: "card2", Quantity: 3 }
         ]);
 
         const result = await SeriesHelper.GenerateSeriesViewPage(1, 0, "userId");
@@ -429,7 +429,7 @@ describe("GenerateSeriesViewPage", () => {
     test("GIVEN quantity-zero inventory rows, EXPECT they do not count toward completion", async () => {
         (Inventory.FetchAllByUserId as jest.Mock).mockResolvedValue([
             { CardNumber: "card1", Quantity: 0 },
-            { CardNumber: "card2", Quantity: 0 },
+            { CardNumber: "card2", Quantity: 0 }
         ]);
 
         const result = await SeriesHelper.GenerateSeriesViewPage(1, 0, "userId");
@@ -445,21 +445,21 @@ describe("GenerateSeriesViewPage", () => {
                 id: `card${i}`,
                 name: `Card ${i}`,
                 type: CardRarity.Bronze,
-                path: `/path/card${i}.jpg`,
+                path: `/path/card${i}.jpg`
             });
         }
         CoreClient.Cards = [
             {
                 id: 1,
                 name: "Paged Series",
-                cards,
-            },
+                cards
+            }
         ];
         (Inventory.FetchAllByUserId as jest.Mock).mockResolvedValue([
             { CardNumber: "card1", Quantity: 1 },
             { CardNumber: "card2", Quantity: 1 },
             { CardNumber: "card3", Quantity: 1 },
-            { CardNumber: "card4", Quantity: 1 },
+            { CardNumber: "card4", Quantity: 1 }
         ]);
 
         const page0 = await SeriesHelper.GenerateSeriesViewPage(1, 0, "userId");
@@ -492,19 +492,19 @@ describe("CatalogCompletion", () => {
         expect(SeriesHelper.CatalogCompletion([], new Set(["a"]))).toEqual({
             owned: 0,
             total: 0,
-            percent: 0,
+            percent: 0
         });
     });
 
     test("GIVEN partial claims across series, EXPECT aggregated owned/total/percent", () => {
         const series = [
             { cards: [{ id: "a" }, { id: "b" }, { id: "c" }] },
-            { cards: [{ id: "d" }, { id: "e" }] },
+            { cards: [{ id: "d" }, { id: "e" }] }
         ];
         expect(SeriesHelper.CatalogCompletion(series, new Set(["a", "e"]))).toEqual({
             owned: 2,
             total: 5,
-            percent: 40,
+            percent: 40
         });
     });
 });

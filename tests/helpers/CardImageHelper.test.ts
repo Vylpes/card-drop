@@ -13,7 +13,7 @@ beforeEach(() => {
 
 describe("GetCardImage", () => {
     describe("GIVEN the card path is a url", () => {
-        test.each([ "http://example.com/card.png", "https://example.com/card.png" ])("EXPECT no files and no filesystem read (%s)", (cardPath) => {
+        test.each([ "http://example.com/card.png", "https://example.com/card.png" ])("EXPECT no files and no filesystem read (%s)", cardPath => {
             const result = CardImageHelper.GetCardImage(cardPath);
 
             expect(result).toStrictEqual({ files: [], imageFileName: "" });
@@ -54,7 +54,9 @@ describe("GetCardImage", () => {
             const error = new Error("EACCES");
 
             (existsSync as jest.Mock).mockReturnValue(true);
-            (readFileSync as jest.Mock).mockImplementation(() => { throw error; });
+            (readFileSync as jest.Mock).mockImplementation(() => {
+ throw error; 
+});
 
             const result = CardImageHelper.GetCardImage("SERIES/BRONZE/1001.png");
 

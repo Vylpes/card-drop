@@ -21,7 +21,7 @@ describe("execute", () => {
             embed: {} as unknown as EmbedBuilder,
             image: {} as unknown as AttachmentBuilder,
             row1: {} as unknown as ActionRowBuilder<ButtonBuilder>,
-            row2: {} as unknown as ActionRowBuilder<StringSelectMenuBuilder>,
+            row2: {} as unknown as ActionRowBuilder<StringSelectMenuBuilder>
         });
         const parseSpy = jest.spyOn(InventoryHelper, "ParseSortBy").mockReturnValue("name");
 
@@ -38,14 +38,14 @@ describe("execute", () => {
                     default:
                         return undefined;
                     }
-                }),
+                })
             },
             user: {
                 id: "interaction-user-id",
-                username: "interaction-user",
+                username: "interaction-user"
             },
             deferReply: jest.fn(),
-            followUp: jest.fn(),
+            followUp: jest.fn()
         };
 
         const command = new InventoryCommand();
@@ -63,7 +63,7 @@ describe("execute", () => {
             embed: {} as unknown as EmbedBuilder,
             image: {} as unknown as AttachmentBuilder,
             row1: {} as unknown as ActionRowBuilder<ButtonBuilder>,
-            row2: {} as unknown as ActionRowBuilder<StringSelectMenuBuilder>,
+            row2: {} as unknown as ActionRowBuilder<StringSelectMenuBuilder>
         });
         const parseSpy = jest.spyOn(InventoryHelper, "ParseSortBy").mockReturnValue("id");
 
@@ -80,14 +80,14 @@ describe("execute", () => {
                     default:
                         return undefined;
                     }
-                }),
+                })
             },
             user: {
                 id: "interaction-user-id",
-                username: "interaction-user",
+                username: "interaction-user"
             },
             deferReply: jest.fn(),
-            followUp: jest.fn(),
+            followUp: jest.fn()
         };
 
         const command = new InventoryCommand();

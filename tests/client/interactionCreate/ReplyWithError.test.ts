@@ -11,7 +11,7 @@ function makeInteraction(state: { replied?: boolean, deferred?: boolean, isComma
         isChatInputCommand: jest.fn().mockReturnValue(state.isCommand ?? true),
         reply: jest.fn(),
         editReply: jest.fn(),
-        followUp: jest.fn(),
+        followUp: jest.fn()
     };
 }
 

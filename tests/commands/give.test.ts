@@ -25,8 +25,8 @@ const cardNumber = "card-1";
 const card = {
     card: {
         id: cardNumber,
-        name: "Test Card",
-    },
+        name: "Test Card"
+    }
 };
 
 function createInteraction(options?: {
@@ -45,8 +45,8 @@ function createInteraction(options?: {
             return {
                 user: {
                     id: targetUserId,
-                    username: targetUsername,
-                },
+                    username: targetUsername
+                }
             };
         case "quantity":
             if (options?.quantity === null || options?.quantity === undefined) {
@@ -81,7 +81,7 @@ describe("Give card", () => {
             CardNumber: cardId,
             Quantity: quantity,
             Save: jest.fn(),
-            AddQuantity: jest.fn(),
+            AddQuantity: jest.fn()
         }));
     });
 
@@ -95,7 +95,7 @@ describe("Give card", () => {
             AddQuantity: jest.fn(function (this: { Quantity: number }, amount: number) {
                 this.Quantity += amount;
             }),
-            Save: jest.fn(),
+            Save: jest.fn()
         };
         (Inventory.FetchOneByCardNumberAndUserId as jest.Mock).mockResolvedValue(inventory);
 
@@ -125,7 +125,7 @@ describe("Give card", () => {
             AddQuantity: jest.fn(function (this: { Quantity: number }, amount: number) {
                 this.Quantity += amount;
             }),
-            Save: jest.fn(),
+            Save: jest.fn()
         };
         (Inventory.FetchOneByCardNumberAndUserId as jest.Mock).mockResolvedValue(inventory);
 

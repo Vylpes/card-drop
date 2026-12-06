@@ -18,15 +18,15 @@ beforeEach(() => {
             cards: [
                 { id: "3", name: "Charlie", type: CardRarity.Gold, path: "card-3.png" },
                 { id: "1", name: "Alpha", type: CardRarity.Bronze, path: "card-1.png" },
-                { id: "2", name: "Bravo", type: CardRarity.Silver, path: "card-2.png" },
-            ],
-        },
+                { id: "2", name: "Bravo", type: CardRarity.Silver, path: "card-2.png" }
+            ]
+        }
     ];
 
     (Inventory.FetchAllByUserId as jest.Mock).mockResolvedValue([
         { CardNumber: "1", Quantity: 1 },
         { CardNumber: "2", Quantity: 1 },
-        { CardNumber: "3", Quantity: 1 },
+        { CardNumber: "3", Quantity: 1 }
     ]);
 
     (ImageHelper.GenerateCardImageGrid as jest.Mock).mockResolvedValue(Buffer.from("image"));

@@ -167,7 +167,7 @@ export default class SeriesHelper {
                     .setCustomId(listCustomId(page + 1))
                     .setLabel("Next")
                     .setStyle(ButtonStyle.Primary)
-                    .setDisabled(page + 1 == totalPages),
+                    .setDisabled(page + 1 === totalPages),
                 unclaimedOnly
                     ? new ButtonBuilder()
                         .setCustomId(`series list ${returnPage} 0`)

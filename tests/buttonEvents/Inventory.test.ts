@@ -20,12 +20,12 @@ beforeEach(() => {
                 find: jest.fn().mockReturnValue({
                     user: {
                         id: "target-user-id",
-                        username: "target-user",
-                    },
-                }),
+                        username: "target-user"
+                    }
+                })
             },
-            fetch: jest.fn(),
-        },
+            fetch: jest.fn()
+        }
     } as unknown as object;
 }
 );
@@ -39,7 +39,7 @@ describe("execute", () => {
             embed: {} as unknown as EmbedBuilder,
             image: {} as unknown as AttachmentBuilder,
             row1: {} as unknown as ActionRowBuilder<ButtonBuilder>,
-            row2: {} as unknown as ActionRowBuilder<StringSelectMenuBuilder>,
+            row2: {} as unknown as ActionRowBuilder<StringSelectMenuBuilder>
         });
 
         const inventory = new InventoryButton();
@@ -63,7 +63,7 @@ describe("execute", () => {
             embed: {} as unknown as EmbedBuilder,
             image: {} as unknown as AttachmentBuilder,
             row1: {} as unknown as ActionRowBuilder<ButtonBuilder>,
-            row2: {} as unknown as ActionRowBuilder<StringSelectMenuBuilder>,
+            row2: {} as unknown as ActionRowBuilder<StringSelectMenuBuilder>
         });
 
         const inventory = new InventoryButton();

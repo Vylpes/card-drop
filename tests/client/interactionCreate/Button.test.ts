@@ -10,7 +10,7 @@ jest.mock("../../../src/client/interactionCreate/ReplyWithError");
 
 const interaction = {
     customId: "test arg",
-    reply: jest.fn(),
+    reply: jest.fn()
 } as unknown as ButtonInteraction;
 
 beforeEach(() => {

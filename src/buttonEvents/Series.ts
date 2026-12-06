@@ -23,7 +23,7 @@ export default class Series extends ButtonEvent {
     private async ViewSeries(interaction: ButtonInteraction) {
         const seriesid = interaction.customId.split(" ")[2];
         const page = interaction.customId.split(" ")[3];
-        const disableColourFilter = interaction.customId.split(" ")[4] == "1";
+        const disableColourFilter = interaction.customId.split(" ")[4] === "1";
 
         await interaction.deferUpdate();
 
@@ -50,7 +50,7 @@ export default class Series extends ButtonEvent {
                     ? "No series with unclaimed cards found."
                     : "No series found.",
                 embeds: [],
-                components: [],
+                components: []
             });
             return;
         }
@@ -58,7 +58,7 @@ export default class Series extends ButtonEvent {
         await interaction.update({
             content: null,
             embeds: [ embed.embed ],
-            components: [ embed.row ],
+            components: [ embed.row ]
         });
     }
 }

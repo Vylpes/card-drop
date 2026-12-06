@@ -56,7 +56,7 @@ export default class DropEmbedHelper {
                 {
                     name: "Dropped by",
                     value: droppedBy,
-                    inline: true,
+                    inline: true
                 }
             ]);
         }

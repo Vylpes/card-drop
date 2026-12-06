@@ -9,13 +9,13 @@ const drop = {
     series: {
         id: 1,
         name: "Test Series",
-        cards: [],
+        cards: []
     },
     card: GenerateCardMetadataMock("1001", {
         name: "Test Card",
         type: CardRarity.Bronze,
-        path: "https://example.com/card.png",
-    }),
+        path: "https://example.com/card.png"
+    })
 };
 
 describe("GenerateDropEmbed", () => {
@@ -25,7 +25,7 @@ describe("GenerateDropEmbed", () => {
         expect(embed.data.fields).toEqual([
             { name: "Claimed", value: "0", inline: true },
             { name: "Dropped by", value: "DropperName", inline: true },
-            { name: "Currency", value: "450", inline: true },
+            { name: "Currency", value: "450", inline: true }
         ]);
         expect(embed.data.fields?.some(field => field.name === "Claimed by")).toBe(false);
     });
@@ -36,7 +36,7 @@ describe("GenerateDropEmbed", () => {
         expect(embed.data.fields).toEqual([
             { name: "Claimed", value: "2", inline: true },
             { name: "Claimed by", value: "ClaimerName", inline: true },
-            { name: "Currency", value: "400", inline: true },
+            { name: "Currency", value: "400", inline: true }
         ]);
         expect(embed.data.fields?.some(field => field.name === "Dropped by")).toBe(false);
     });
@@ -46,7 +46,7 @@ describe("GenerateDropEmbed", () => {
 
         expect(embed.data.fields).toEqual([
             { name: "Claimed", value: "1", inline: true },
-            { name: "Currency", value: "500", inline: true },
+            { name: "Currency", value: "500", inline: true }
         ]);
     });
 });

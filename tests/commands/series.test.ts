@@ -152,7 +152,7 @@ describe("execute", () => {
             expect(interaction.followUp).toHaveBeenCalledWith({
                 embeds: [{ type: "Embed" }],
                 components: [{ type: "Row" }],
-                files: [{ type: "Image" }],
+                files: [{ type: "Image" }]
             });
         });
 

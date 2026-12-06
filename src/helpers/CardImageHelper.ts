@@ -35,7 +35,7 @@ export default class CardImageHelper {
 
             return {
                 files: [ new AttachmentBuilder(image, { name: imageFileName }) ],
-                imageFileName,
+                imageFileName
             };
         } catch (e) {
             AppLogger.LogError("CardImageHelper", `Unable to read card image: ${fullPath}`);

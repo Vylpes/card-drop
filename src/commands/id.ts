@@ -60,7 +60,7 @@ export default class Id extends Command {
 
             await interaction.editReply({
                 embeds: [ embed ],
-                files: cardImage.files,
+                files: cardImage.files
             });
         } catch (e) {
             AppLogger.LogError("Commands/Id", `Error sending view for card ${card.id}: ${e}`);

@@ -42,7 +42,7 @@ type UserInventoryItem = {
 
 export default class InventoryHelper {
     public static ParseSortBy(sortBy?: string): InventorySortBy {
-        if (sortBy == "name" || sortBy == "type") {
+        if (sortBy === "name" || sortBy === "type") {
             return sortBy;
         }
 
@@ -113,7 +113,7 @@ export default class InventoryHelper {
         return clientCards.filter(series => {
             series.cards = series.cards
                 .filter(card => {
-                    const inventoryItem = inventory.find(x => x.CardNumber == card.id);
+                    const inventoryItem = inventory.find(x => x.CardNumber === card.id);
 
                     return !!inventoryItem && inventoryItem.Quantity > 0;
                 });
@@ -132,7 +132,7 @@ export default class InventoryHelper {
                 const cards = series.cards.slice(i, i + cardsPerPage);
                 const pageCards = cards
                     .map(card => {
-                        const item = inventory.find(x => x.CardNumber == card.id);
+                        const item = inventory.find(x => x.CardNumber === card.id);
 
                         if (!item) {
                             return undefined;
@@ -143,7 +143,7 @@ export default class InventoryHelper {
                             name: card.name,
                             type: card.type,
                             quantity: item.Quantity,
-                            path: card.path,
+                            path: card.path
                         } as InventoryPageCards;
                     })
                     .filter((card): card is InventoryPageCards => !!card);
@@ -152,7 +152,7 @@ export default class InventoryHelper {
                     id: series.id,
                     name: series.name,
                     cards: pageCards,
-                    seriesSubpage: i / cardsPerPage,
+                    seriesSubpage: i / cardsPerPage
                 });
             }
         }
@@ -168,7 +168,7 @@ export default class InventoryHelper {
             new StringSelectMenuOptionBuilder()
                 .setLabel(`${x.name} (${x.seriesSubpage + 1})`.substring(0, 100))
                 .setDescription(`Page ${pageNum + 1}`)
-                .setDefault(index == pages.indexOf(currentPage))
+                .setDefault(index === pages.indexOf(currentPage))
                 .setValue(`${userid} ${pageNum++} ${sortBy}`));
 
         const currentPageIndex = allPageOptions.findIndex(x => x.data.default);

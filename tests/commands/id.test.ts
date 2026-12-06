@@ -44,7 +44,7 @@ describe("execute", () => {
             expect(DropEmbedHelper.GenerateDropEmbed).toHaveBeenCalledWith({ card, series }, 2, "1001.png");
             expect(interaction.editReply).toHaveBeenCalledWith({
                 embeds: [ { type: "Embed" } ],
-                files,
+                files
             });
         });
     });

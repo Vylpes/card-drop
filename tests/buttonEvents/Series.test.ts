@@ -17,12 +17,12 @@ beforeEach(() => {
     (SeriesHelper.GenerateSeriesViewPage as jest.Mock).mockResolvedValue({
         embed: { type: "Embed" },
         row: { type: "Row" },
-        image: { type: "Image" },
+        image: { type: "Image" }
     });
 
     (SeriesHelper.GenerateSeriesListPage as jest.Mock).mockResolvedValue({
         embed: { type: "Embed" },
-        row: { type: "Row" },
+        row: { type: "Row" }
     });
 });
 
@@ -42,7 +42,7 @@ describe("execute", () => {
         expect(interaction.editReply).toHaveBeenCalledWith({
             embeds: [{ type: "Embed" }],
             components: [{ type: "Row" }],
-            files: [{ type: "Image" }],
+            files: [{ type: "Image" }]
         });
     });
 
@@ -73,7 +73,7 @@ describe("execute", () => {
         expect(interaction.update).toHaveBeenCalledWith({
             content: null,
             embeds: [{ type: "Embed" }],
-            components: [{ type: "Row" }],
+            components: [{ type: "Row" }]
         });
     });
 
@@ -138,7 +138,7 @@ describe("execute", () => {
         expect(interaction.update).toHaveBeenCalledWith({
             content: "No series with unclaimed cards found.",
             embeds: [],
-            components: [],
+            components: []
         });
     });
 
@@ -156,7 +156,7 @@ describe("execute", () => {
         expect(interaction.editReply).toHaveBeenCalledWith({
             embeds: [{ type: "Embed" }],
             components: [{ type: "Row" }],
-            files: [{ type: "Image" }],
+            files: [{ type: "Image" }]
         });
     });
 });

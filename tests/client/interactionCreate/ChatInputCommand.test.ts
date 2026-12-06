@@ -12,7 +12,7 @@ jest.mock("../../../src/client/interactionCreate/ReplyWithError");
 const interaction = {
     commandName: "test",
     guildId: "guildId",
-    reply: jest.fn(),
+    reply: jest.fn()
 } as unknown as ChatInputCommandInteraction;
 
 beforeEach(() => {
