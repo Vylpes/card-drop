@@ -1,13 +1,13 @@
-import { AttachmentBuilder, ChatInputCommandInteraction, SlashCommandBuilder } from "discord.js";
+import { ChatInputCommandInteraction, SlashCommandBuilder } from "discord.js";
 import { Command } from "../../type/command";
 import { CardRarity, CardRarityChoices, CardRarityParse } from "../../constants/CardRarity";
-import { readFileSync } from "fs";
 import Inventory from "../../database/entities/app/Inventory";
 import { v4 } from "uuid";
-import path from "path";
 import GetCardsHelper from "../../helpers/DropHelpers/GetCardsHelper";
 import DropEmbedHelper from "../../helpers/DropHelpers/DropEmbedHelper";
 import AppLogger from "../../client/appLogger";
+import CardImageHelper from "../../helpers/CardImageHelper";
+import ErrorMessages from "../../constants/ErrorMessages";
 
 export default class Droprarity extends Command {
     constructor() {
@@ -50,17 +50,14 @@ export default class Droprarity extends Command {
         await interaction.deferReply();
 
         try {
-            const files = [];
-            let imageFileName = "";
+            const cardImage = CardImageHelper.GetCardImage(card.card.path);
 
-            if (!(card.card.path.startsWith("http://") || card.card.path.startsWith("https://"))) {
-                const image = readFileSync(path.join(process.env.DATA_DIR!, "cards", card.card.path));
-                imageFileName = card.card.path.split("/").pop()!;
-
-                const attachment = new AttachmentBuilder(image, { name: imageFileName });
-
-                files.push(attachment);
+            if (!cardImage) {
+                await interaction.editReply(ErrorMessages.CardImageUnavailable);
+                return;
             }
+
+            const { files, imageFileName } = cardImage;
 
             const inventory = await Inventory.FetchOneByCardNumberAndUserId(interaction.user.id, card.card.id);
             const quantityClaimed = inventory ? inventory.Quantity : 0;

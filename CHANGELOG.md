@@ -1,5 +1,38 @@
 # Changelog
 
+## 0.11.0
+
+### New Features
+- `/inventory` can be sorted by card id, name, or type (#278)
+- `/give card` accepts an optional `quantity` to grant multiple copies at once (#359)
+- `/series list` supports an `unclaimed` filter (slash option and Unclaimed/Back buttons) to show only series with cards you still need (#426)
+- `/series view` embed title shows per-series completion percentage (e.g. `Series · 67% complete`) (#540)
+- `/series list` embed shows global catalog completion percentage and owned/total card counts (#539)
+
+### Improvements
+- Claimable `/drop` and reroll embeds show `Dropped by` until claimed, then switch to `Claimed by` (#397)
+- `/series view` has an optional parameter to disable the colour filter for better performance (#355)
+- Removed the obsolete `version` tag from Docker Compose (#441)
+- Stage CI now runs on push to `main` (#476)
+- Dependency updates and security patches (#531)
+- Upgrade `@types/uuid` from v10 to v11 (#561)
+- Upgrade TypeScript to v7 via `@typescript/native` (side-by-side with `@typescript/typescript6` for eslint/ts-jest API) (#559)
+- Upgrade release helper `np` to v12 (`yarn release` still uses `--no-publish`; requires Node.js 22+) (#558)
+- Upgrade TypeORM from 0.3 to 1.x; MySQL driver switched from `mysql` to `mysql2` (required by TypeORM 1.x) (#562)
+- Added Forgejo issue templates (#484)
+
+### Bug Fixes
+- A missing card image no longer crashes the bot: `/id`, drops, rerolls, multidrops and `/view` reply with a "card's image is unavailable" message and log the missing path (#586)
+- Command, button and dropdown dispatchers now await handlers, so async errors are caught and the user gets an error reply instead of the process exiting; unhandled rejections are logged as a backstop (#586)
+
+### Documentation
+- Added `copilot-instructions.md` for AI-assisted development (#472)
+
+## 0.10.1
+
+### Improvements
+- Safe mode activation now logs the underlying error in the app logger (#554)
+
 ## 0.10.0
 
 ### New Features

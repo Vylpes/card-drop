@@ -14,7 +14,8 @@ export default function GenerateCommandInteractionMock(options?: {
             get: jest.fn()
         },
         user: {
-            id: "userId"
-        }
+            id: "userId",
+            username: "userName",
+        },
     };
 }

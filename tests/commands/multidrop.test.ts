@@ -20,6 +20,7 @@ jest.mock("../../src/helpers/DropHelpers/MultidropEmbedHelper");
 jest.mock("../../src/client/appLogger");
 jest.mock("fs", () => ({
     ...jest.requireActual("fs"),
+    existsSync: jest.fn(),
     readFileSync: jest.fn().mockReturnValue(Buffer.from("fake-image"))
 }));
 
@@ -52,6 +53,7 @@ describe("execute", () => {
             (Config.GetValue as jest.Mock).mockResolvedValue("false");
             CoreClient.AllowDrops = true;
             process.env.DATA_DIR = "/data";
+            (fs.existsSync as jest.Mock).mockReturnValue(true);
 
             interaction = GenerateCommandInteractionMock();
             setupCommonMocks();

@@ -19,11 +19,20 @@ export default class Series extends Command {
                         y
                             .setName("id")
                             .setDescription("The series id")
-                            .setRequired(true)))
+                            .setRequired(true))
+                    .addBooleanOption(y =>
+                        y
+                            .setName("disable_colour_filter")
+                            .setDescription("Show all cards in full colour")))
             .addSubcommand(x =>
                 x
                     .setName("list")
-                    .setDescription("List all series")) as SlashCommandBuilder;
+                    .setDescription("List all series")
+                    .addStringOption(y =>
+                        y
+                            .setName("filter")
+                            .setDescription("Filter which series to show")
+                            .addChoices({ name: "Unclaimed", value: "unclaimed" }))) as SlashCommandBuilder;
     }
 
     public override async execute(interaction: ChatInputCommandInteraction) {
@@ -42,6 +51,7 @@ export default class Series extends Command {
 
     private async ViewSeries(interaction: ChatInputCommandInteraction) {
         const id = interaction.options.get("id");
+        const disableColourFilter = interaction.options.getBoolean("disable_colour_filter") ?? false;
 
         await interaction.deferReply();
 
@@ -55,7 +65,7 @@ export default class Series extends Command {
         }
 
         try {
-            const embed = await SeriesHelper.GenerateSeriesViewPage(series.id, 0, interaction.user.id);
+            const embed = await SeriesHelper.GenerateSeriesViewPage(series.id, 0, interaction.user.id, disableColourFilter);
 
             await interaction.followUp({
                 embeds: [ embed!.embed ],
@@ -69,8 +79,18 @@ export default class Series extends Command {
     }
 
     private async ListSeries(interaction: ChatInputCommandInteraction) {
-        const embed = await SeriesHelper.GenerateSeriesListPage(0, interaction.user.id);
+        const filter = interaction.options.getString("filter");
+        const unclaimedOnly = filter === "unclaimed";
 
-        await interaction.reply({ embeds: [ embed!.embed ], components: [ embed!.row ]});
+        const embed = await SeriesHelper.GenerateSeriesListPage(0, interaction.user.id, unclaimedOnly);
+
+        if (!embed) {
+            await interaction.reply(unclaimedOnly
+                ? "No series with unclaimed cards found."
+                : "No series found.");
+            return;
+        }
+
+        await interaction.reply({ embeds: [ embed.embed ], components: [ embed.row ]});
     }
 }

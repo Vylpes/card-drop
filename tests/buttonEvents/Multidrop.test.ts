@@ -17,6 +17,7 @@ jest.mock("../../src/helpers/DropHelpers/GetCardsHelper");
 jest.mock("../../src/helpers/DropHelpers/MultidropEmbedHelper");
 jest.mock("fs", () => ({
     ...jest.requireActual("fs"),
+    existsSync: jest.fn(),
     readFileSync: jest.fn().mockReturnValue(Buffer.from("fake-image"))
 }));
 
@@ -107,6 +108,7 @@ describe("execute", () => {
         beforeAll(async () => {
             jest.resetAllMocks();
             process.env.DATA_DIR = "/data";
+            (fs.existsSync as jest.Mock).mockReturnValue(true);
 
             interaction = GenerateButtonInteractionMock();
             interaction.customId = "multidrop keep cardId 1 multidrop-id";

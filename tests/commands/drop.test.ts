@@ -23,6 +23,7 @@ jest.mock("../../src/client/appLogger");
 jest.mock("uuid");
 jest.mock("fs", () => ({
     ...jest.requireActual("fs"),
+    existsSync: jest.fn(),
     readFileSync: jest.fn().mockReturnValue(Buffer.from("fake-image"))
 }));
 
@@ -103,7 +104,7 @@ describe("execute", () => {
 
         test("EXPECT DropEmbedHelper.GenerateDropEmbed to be called", () => {
             expect(DropEmbedHelper.GenerateDropEmbed).toHaveBeenCalledTimes(1);
-            expect(DropEmbedHelper.GenerateDropEmbed).toHaveBeenCalledWith(randomCard, 1, "", undefined, 500);
+            expect(DropEmbedHelper.GenerateDropEmbed).toHaveBeenCalledWith(randomCard, 1, "", undefined, 500, "userName");
         });
 
         test("EXPECT DropEmbedHelper.GenerateDropButtons to be called", () => {
@@ -135,6 +136,7 @@ describe("execute", () => {
 
                 CoreClient.AllowDrops = true;
                 process.env.DATA_DIR = "/data";
+                (fs.existsSync as jest.Mock).mockReturnValue(true);
 
                 localInteraction = GenerateCommandInteractionMock();
 

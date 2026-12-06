@@ -1,4 +1,4 @@
-import { Column, DeepPartial, EntityTarget, PrimaryColumn, ObjectLiteral, FindOptionsWhere } from "typeorm";
+import { Column, DeepPartial, EntityTarget, PrimaryColumn, ObjectLiteral, FindOptionsWhere, FindOptionsRelations } from "typeorm";
 import { v4 } from "uuid";
 import AppDataSource from "../database/dataSources/appDataSource";
 
@@ -45,18 +45,18 @@ export default class AppBaseEntity {
         await repository.remove(entity);
     }
 
-    public static async FetchAll<T extends AppBaseEntity>(target: EntityTarget<T>, relations?: string[]): Promise<T[]> {
+    public static async FetchAll<T extends AppBaseEntity>(target: EntityTarget<T>, relations?: FindOptionsRelations<T>): Promise<T[]> {
         const repository = AppDataSource.getRepository<T>(target);
 
-        const all = await repository.find({ relations: relations || [] });
+        const all = await repository.find({ relations: relations || {} });
 
         return all;
     }
 
-    public static async FetchOneById<T extends AppBaseEntity>(target: EntityTarget<T>, id: string, relations?: string[]): Promise<T | null> {
+    public static async FetchOneById<T extends AppBaseEntity>(target: EntityTarget<T>, id: string, relations?: FindOptionsRelations<T>): Promise<T | null> {
         const repository = AppDataSource.getRepository<T>(target);
 
-        const single = await repository.findOne({ where: ({ Id: id } as FindOptionsWhere<T>), relations: relations || [] });
+        const single = await repository.findOne({ where: ({ Id: id } as FindOptionsWhere<T>), relations: relations || {} });
 
         return single;
     }

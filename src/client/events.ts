@@ -9,18 +9,23 @@ export class Events {
     public async onInteractionCreate(interaction: Interaction) {
         if (!interaction.guildId) return;
 
-        await NewUserDiscovery(interaction);
+        try {
+            await NewUserDiscovery(interaction);
 
-        if (interaction.isChatInputCommand()) {
-            await ChatInputCommand.onChatInput(interaction);
-        }
+            if (interaction.isChatInputCommand()) {
+                await ChatInputCommand.onChatInput(interaction);
+            }
 
-        if (interaction.isButton()) {
-            await Button.onButtonClicked(interaction);
-        }
+            if (interaction.isButton()) {
+                await Button.onButtonClicked(interaction);
+            }
 
-        if (interaction.isStringSelectMenu()) {
-            await StringDropdown.onStringDropdownSelected(interaction);
+            if (interaction.isStringSelectMenu()) {
+                await StringDropdown.onStringDropdownSelected(interaction);
+            }
+        } catch (e) {
+            AppLogger.LogError("Events/InteractionCreate", "Unhandled error while handling interaction");
+            AppLogger.CatchError("Events/InteractionCreate", e);
         }
     }
 

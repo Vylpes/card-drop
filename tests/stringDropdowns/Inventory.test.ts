@@ -36,7 +36,7 @@ const page = {
     row2: { type: "Row2" }
 };
 
-function generateInteraction(cachedMember: unknown, fetchedMember: unknown): InteractionMock {
+function generateInteraction(cachedMember: unknown, fetchedMember: unknown, value = "userId 2"): InteractionMock {
     return {
         guild: {
             members: {
@@ -46,7 +46,7 @@ function generateInteraction(cachedMember: unknown, fetchedMember: unknown): Int
                 fetch: jest.fn().mockResolvedValue(fetchedMember)
             }
         },
-        values: [ "userId 2" ],
+        values: [ value ],
         deferUpdate: jest.fn(),
         editReply: jest.fn(),
         followUp: jest.fn(),
@@ -65,6 +65,7 @@ describe("GIVEN the member is in the guild cache", () => {
     beforeAll(async () => {
         jest.resetAllMocks();
 
+        (InventoryHelper.ParseSortBy as jest.Mock).mockReturnValue("id");
         (InventoryHelper.GenerateInventoryPage as jest.Mock).mockResolvedValue(page);
 
         interaction = generateInteraction(member, undefined);
@@ -82,7 +83,7 @@ describe("GIVEN the member is in the guild cache", () => {
 
     test("EXPECT the page to be generated for the selected user and page", () => {
         expect(InventoryHelper.GenerateInventoryPage).toHaveBeenCalledTimes(1);
-        expect(InventoryHelper.GenerateInventoryPage).toHaveBeenCalledWith("username", "userId", 2);
+        expect(InventoryHelper.GenerateInventoryPage).toHaveBeenCalledWith("username", "userId", 2, "id");
     });
 
     test("EXPECT the page to be sent", () => {
@@ -93,6 +94,38 @@ describe("GIVEN the member is in the guild cache", () => {
             components: [ page.row1, page.row2 ]
         });
     });
+});
+
+test("GIVEN selected value has sortBy, EXPECT helper called with parsed sort", async () => {
+    jest.resetAllMocks();
+
+    (InventoryHelper.ParseSortBy as jest.Mock).mockReturnValue("type");
+    (InventoryHelper.GenerateInventoryPage as jest.Mock).mockResolvedValue(page);
+
+    const interaction = generateInteraction(member, undefined, "userId 3 type");
+
+    await execute(interaction);
+
+    expect(InventoryHelper.ParseSortBy).toHaveBeenCalledTimes(1);
+    expect(InventoryHelper.ParseSortBy).toHaveBeenCalledWith("type");
+    expect(InventoryHelper.GenerateInventoryPage).toHaveBeenCalledTimes(1);
+    expect(InventoryHelper.GenerateInventoryPage).toHaveBeenCalledWith("username", "userId", 3, "type");
+    expect(interaction.editReply).toHaveBeenCalledTimes(1);
+});
+
+test("GIVEN selected value has no sortBy, EXPECT ParseSortBy called with undefined", async () => {
+    jest.resetAllMocks();
+
+    (InventoryHelper.ParseSortBy as jest.Mock).mockReturnValue("id");
+    (InventoryHelper.GenerateInventoryPage as jest.Mock).mockResolvedValue(page);
+
+    const interaction = generateInteraction(member, undefined, "userId 4");
+
+    await execute(interaction);
+
+    expect(InventoryHelper.ParseSortBy).toHaveBeenCalledTimes(1);
+    expect(InventoryHelper.ParseSortBy).toHaveBeenCalledWith(undefined);
+    expect(InventoryHelper.GenerateInventoryPage).toHaveBeenCalledWith("username", "userId", 4, "id");
 });
 
 test("GIVEN the member is not in the guild cache, EXPECT the member to be fetched", async () => {

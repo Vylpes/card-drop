@@ -2,6 +2,8 @@ import { ChatInputCommandInteraction } from "discord.js";
 import { CoreClient } from "../client";
 import ICommandItem from "../../contracts/ICommandItem";
 import AppLogger from "../appLogger";
+import ErrorMessages from "../../constants/ErrorMessages";
+import ReplyWithError from "./ReplyWithError";
 
 export default class ChatInputCommand {
     public static async onChatInput(interaction: ChatInputCommandInteraction) {
@@ -27,13 +29,7 @@ export default class ChatInputCommand {
             AppLogger.LogError("ChatInputCommand", `Error occurred while executing command: ${interaction.commandName}`);
             AppLogger.CatchError("ChatInputCommand", e);
 
-            // The command may already have replied or deferred before throwing, in which
-            // case replying again would throw a second, unrelated error.
-            if (interaction.replied || interaction.deferred) {
-                await interaction.followUp("An error occurred while executing the command");
-            } else {
-                await interaction.reply("An error occurred while executing the command");
-            }
+            await ReplyWithError(interaction, "ChatInputCommand", ErrorMessages.GenericCommandError);
         }
     }
 }
