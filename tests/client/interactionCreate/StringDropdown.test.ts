@@ -1,12 +1,12 @@
 import { StringSelectMenuInteraction } from "discord.js";
 import StringDropdown from "../../../src/client/interactionCreate/StringDropdown";
 import { CoreClient } from "../../../src/client/client";
-import ReplyWithError from "../../../src/client/interactionCreate/ReplyWithError";
+import ReplyWithError from "../../../src/client/interactionCreate/helpers/ReplyWithError";
 import ErrorMessages from "../../../src/constants/ErrorMessages";
 import AppLogger from "../../../src/client/appLogger";
 
 jest.mock("../../../src/client/appLogger");
-jest.mock("../../../src/client/interactionCreate/ReplyWithError");
+jest.mock("../../../src/client/interactionCreate/helpers/ReplyWithError");
 
 const interaction = {
     customId: "test arg",

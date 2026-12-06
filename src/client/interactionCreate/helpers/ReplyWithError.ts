@@ -1,5 +1,5 @@
 import { ButtonInteraction, ChatInputCommandInteraction, StringSelectMenuInteraction } from "discord.js";
-import AppLogger from "../appLogger";
+import AppLogger from "../../appLogger";
 
 type RepliableInteraction = ChatInputCommandInteraction | ButtonInteraction | StringSelectMenuInteraction;
 

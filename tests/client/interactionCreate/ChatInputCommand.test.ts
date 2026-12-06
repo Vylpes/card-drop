@@ -1,13 +1,13 @@
 import { ChatInputCommandInteraction } from "discord.js";
 import ChatInputCommand from "../../../src/client/interactionCreate/ChatInputCommand";
 import { CoreClient } from "../../../src/client/client";
-import ReplyWithError from "../../../src/client/interactionCreate/ReplyWithError";
+import ReplyWithError from "../../../src/client/interactionCreate/helpers/ReplyWithError";
 import ErrorMessages from "../../../src/constants/ErrorMessages";
 import AppLogger from "../../../src/client/appLogger";
 import ICommandItem from "../../../src/contracts/ICommandItem";
 
 jest.mock("../../../src/client/appLogger");
-jest.mock("../../../src/client/interactionCreate/ReplyWithError");
+jest.mock("../../../src/client/interactionCreate/helpers/ReplyWithError");
 
 const interaction = {
     commandName: "test",

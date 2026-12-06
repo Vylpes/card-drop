@@ -2,7 +2,7 @@ import { ButtonInteraction } from "discord.js";
 import { CoreClient } from "../client";
 import AppLogger from "../appLogger";
 import ErrorMessages from "../../constants/ErrorMessages";
-import ReplyWithError from "./ReplyWithError";
+import ReplyWithError from "./helpers/ReplyWithError";
 
 export default class Button {
     public static async onButtonClicked(interaction: ButtonInteraction) {

@@ -1,8 +1,8 @@
 import { ChatInputCommandInteraction } from "discord.js";
-import ReplyWithError from "../../../src/client/interactionCreate/ReplyWithError";
-import AppLogger from "../../../src/client/appLogger";
+import ReplyWithError from "../../../../src/client/interactionCreate/helpers/ReplyWithError";
+import AppLogger from "../../../../src/client/appLogger";
 
-jest.mock("../../../src/client/appLogger");
+jest.mock("../../../../src/client/appLogger");
 
 function makeInteraction(state: { replied?: boolean, deferred?: boolean, isCommand?: boolean }) {
     return {

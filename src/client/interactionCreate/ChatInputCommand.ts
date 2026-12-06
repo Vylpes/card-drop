@@ -3,7 +3,7 @@ import { CoreClient } from "../client";
 import ICommandItem from "../../contracts/ICommandItem";
 import AppLogger from "../appLogger";
 import ErrorMessages from "../../constants/ErrorMessages";
-import ReplyWithError from "./ReplyWithError";
+import ReplyWithError from "./helpers/ReplyWithError";
 
 export default class ChatInputCommand {
     public static async onChatInput(interaction: ChatInputCommandInteraction) {

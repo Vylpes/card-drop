@@ -2,7 +2,7 @@ import {StringSelectMenuInteraction} from "discord.js";
 import {CoreClient} from "../client";
 import AppLogger from "../appLogger";
 import ErrorMessages from "../../constants/ErrorMessages";
-import ReplyWithError from "./ReplyWithError";
+import ReplyWithError from "./helpers/ReplyWithError";
 
 export default class StringDropdown {
     public static async onStringDropdownSelected(interaction: StringSelectMenuInteraction) {
