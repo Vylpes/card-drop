@@ -146,6 +146,7 @@ For `step/testing`, also walk the issue’s QA test-plan comment (from planning)
 - **Never auto-close the ticket.** The issue must stay open after merge so it can go through `step/testing` and `step/uat`. Link it with a non-closing reference such as `Refs #{index}`. Never put a closing keyword before the issue number, in the title, body or commit messages. Forgejo's closing keywords are `close`, `closes`, `closed`, `fix`, `fixes`, `fixed`, `resolve`, `resolves` and `resolved`, in any case. The PR template's `Fixes # (issue)` line must be **replaced** with `Refs #{index}`, not filled in.
 - Open as **draft / WIP** while in `step/doing`
 - When moving to `step/review`: mark the PR **ready** (undraft). Self-review in chat/PR description; **do not** submit an Approve review on your own PR
+- **Do not set a milestone on the PR.** Only issues are milestoned; leave the PR's `milestone` unset on create and edit (don't copy it from the issue)
 - `create_pull_request` / `edit_pull_request` via **user-forgejo**; do not merge
 
 **Labels** (`step/*` exclusive — remove then add):
