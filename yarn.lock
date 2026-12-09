@@ -915,278 +915,351 @@
     "@types/yargs" "^17.0.33"
     chalk "^4.1.2"
 
-"@jimp/core@1.7.0":
-  version "1.7.0"
-  resolved "https://registry.yarnpkg.com/@jimp/core/-/core-1.7.0.tgz#1e2800b9189e97f5f6b1e59ffe68d1b919b05919"
-  integrity sha512-8WHSJO6G4+iZFWaEZc856FEKM9GV4mNR/v7TB47w/5vqTb2krDBM/LpBpXY1P/zWDZPPeJ9VUqN6vWUPy7CD/Q==
+"@jimp/core@2.3.0":
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/@jimp/core/-/core-2.3.0.tgz#79f0fdee213d812749b6c8fee7554bdb8dc58a21"
+  integrity sha512-UyoqDzK4Oc4KN4eTDwZda2gPr+dohsduuPScllU+Uvc7+mfsHq+Eh/QtsiWzfvDjImCPAniebI/Z0TLg3cCP6Q==
   dependencies:
-    "@jimp/file-ops" "1.7.0"
-    "@jimp/types" "1.7.0"
-    "@jimp/utils" "1.7.0"
+    "@jimp/file-ops" "2.3.0"
+    "@jimp/types" "2.3.0"
+    "@jimp/utils" "2.3.0"
     await-to-js "^3.0.0"
+    buffer "^6.0.3"
     exif-parser "^0.1.12"
-    file-type "^21.3.3"
+    fflate "^0.8.3"
+    file-type "^22.3.0"
     mime "3"
 
-"@jimp/diff@1.7.0":
-  version "1.7.0"
-  resolved "https://registry.yarnpkg.com/@jimp/diff/-/diff-1.7.0.tgz#c299aeef144fd8053f94fd433a1cdfc94d178300"
-  integrity sha512-zAZPBeHbD9rA/fgHzX2lFn7xFX5NVLd5nrfxinuPWhx6ryxp2wR2i9UbuI3tdRga6Scn4EdEzRzvXkNgBeLrzw==
+"@jimp/diff@2.3.0":
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/@jimp/diff/-/diff-2.3.0.tgz#7a8e080d784e0aa03490960ba510496ad312ddb5"
+  integrity sha512-i/eb31CmShkwm4R7ZzxrQUEONNCwfyRr29TjivZds7niaRQk9AfYg7CFISvozJWGXaMN9LvE/eO2lqVnyvNFZA==
   dependencies:
-    "@jimp/plugin-resize" "1.7.0"
-    "@jimp/types" "1.7.0"
-    "@jimp/utils" "1.7.0"
+    "@jimp/plugin-resize" "2.3.0"
+    "@jimp/types" "2.3.0"
+    "@jimp/utils" "2.3.0"
     pixelmatch "^5.3.0"
+    zod "^4.6.7"
 
-"@jimp/file-ops@1.7.0":
-  version "1.7.0"
-  resolved "https://registry.yarnpkg.com/@jimp/file-ops/-/file-ops-1.7.0.tgz#dcdfdc0b8817ddec8c5d5081fdc4c6c37ef437ee"
-  integrity sha512-bt67KqYWTxEOfxPfUg1d2BW5Jw5BiR8DyNUn3j5O4Z+UibKOLJ95pDK8a1gxdMFBHkFMj0rmnUPB6st//m6k/w==
+"@jimp/file-ops@2.3.0":
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/@jimp/file-ops/-/file-ops-2.3.0.tgz#d5a08d866bf5e29ad2e61f774e2d2f535fbfd587"
+  integrity sha512-H8Uwc+yRWz+7C73br/6nogDQJdsv1n9TTD5lw89MsXUCrAVv1iXVrroo7rEj+R5OkyaiAcB3CHDfctDWhlxnOA==
 
-"@jimp/js-bmp@1.7.0":
-  version "1.7.0"
-  resolved "https://registry.yarnpkg.com/@jimp/js-bmp/-/js-bmp-1.7.0.tgz#920f07779b5b5a9ffe816a727bc3d957d74a167c"
-  integrity sha512-kVuqA2kMFGDDB/RIIdlAgB6fGkFgr2K0njYfqklFw1a+ULsk8esJDI3Ivi4PnK9/ZmhZhQbqcQjK4aOZ+nTANw==
+"@jimp/jpeg-js@2.3.0":
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/@jimp/jpeg-js/-/jpeg-js-2.3.0.tgz#9846757efeceb1aa65b30a764bda9a4d21223750"
+  integrity sha512-XCOh0OX9ggqrLoFMgRkVPK3jWLTB9+O17Uz4Opz+utyFO0XE/7pzzDHpY639hHaP4wLEeu+I0ZXMoeRyQkmB1Q==
+
+"@jimp/js-bmp@2.3.0":
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/@jimp/js-bmp/-/js-bmp-2.3.0.tgz#8c5bfba7ae2017073e626c926912cfefa05a87d5"
+  integrity sha512-ElypmwFBVUKt9BF7yNFD+T7RW+8BFwxLo9h4T1zVZfB8zbhEwzi17pRRHnIwyElj6svYqGFRgnXVqDZvlB9naQ==
   dependencies:
-    "@jimp/core" "1.7.0"
-    "@jimp/types" "1.7.0"
-    "@jimp/utils" "1.7.0"
-    bmp-ts "^1.0.9"
+    "@jimp/core" "2.3.0"
+    "@jimp/types" "2.3.0"
+    "@jimp/utils" "2.3.0"
+    bmp-ts "^1.2.0"
+    image-q "^4.0.0"
 
-"@jimp/js-gif@1.7.0":
-  version "1.7.0"
-  resolved "https://registry.yarnpkg.com/@jimp/js-gif/-/js-gif-1.7.0.tgz#d6d160cb98199d7a65cb8a2bc5abe29f1900c662"
-  integrity sha512-vvjoQKhEJ1/8JAN+2xO9DJm1VfYRc5+Bh/walOO8z5mpNDV4dyiNvPSxQB/h9SguV42s1NoWr8IMzlZcntOvZg==
+"@jimp/js-gif@2.3.0":
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/@jimp/js-gif/-/js-gif-2.3.0.tgz#584a6e2853e4bbd1cdb702ab570b1b8975ba4e4f"
+  integrity sha512-2VM1SmL6wfe65j7TCdGJVWUKBJRzh2MoeY6CFJbEbhVgtsW97689H38tMXk59gX9LCIQqzqMEp/5Be/n2Z+Sxg==
   dependencies:
-    "@jimp/core" "1.7.0"
-    "@jimp/types" "1.7.0"
-    gifwrap "^0.10.1"
-    omggif "^1.0.10"
+    "@jimp/core" "2.3.0"
+    "@jimp/types" "2.3.0"
+    buffer "^6.0.3"
 
-"@jimp/js-jpeg@1.7.0":
-  version "1.7.0"
-  resolved "https://registry.yarnpkg.com/@jimp/js-jpeg/-/js-jpeg-1.7.0.tgz#610358c4a71c52f29b9b9ba095accee7d8754576"
-  integrity sha512-T+zh3hKGSk1rtPhLva5jocc8PTT7uXonR7tCcK79eyVDQq/oGqB/zVVXY4mDuBnNneZtN4BNw1EUjYcSJL/IHQ==
+"@jimp/js-ico@2.3.0":
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/@jimp/js-ico/-/js-ico-2.3.0.tgz#0a05430baea9852e39d261c9944d8e18b9166698"
+  integrity sha512-Jx1e9QO414FRiXix38C1LoYuEmps4OPbXRw+861ChwIu47DR74q+HX/Z6LmgqrrqchVfsJPRdmYhSIQmdTU6Tg==
   dependencies:
-    "@jimp/core" "1.7.0"
-    "@jimp/types" "1.7.0"
-    jpeg-js "^0.4.4"
+    "@jimp/js-png" "2.3.0"
+    "@jimp/plugin-resize" "2.3.0"
+    "@jimp/types" "2.3.0"
+    bmp-ts "^1.2.0"
+    buffer "^6.0.3"
 
-"@jimp/js-png@1.7.0":
-  version "1.7.0"
-  resolved "https://registry.yarnpkg.com/@jimp/js-png/-/js-png-1.7.0.tgz#cc728947fdbc951b3f501cc3e9291cb574e4e30c"
-  integrity sha512-queOw02/B7iLo29CJkGMDN3dQJGbTAu6brdAnxTwR9X5M6uGnM39nnRL1jfZBJ+IzarsOYDh4Z8S9FayLW4DBA==
+"@jimp/js-jpeg@2.3.0":
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/@jimp/js-jpeg/-/js-jpeg-2.3.0.tgz#f9debf72cc9ea91b4c088c567e482b4fda85eea0"
+  integrity sha512-wfXChUlYQDxrvJzETN4pcE0W42h502YiStVyubO0dgLmKZ5zPHwqm9vd6I++gqhNHjkdvUNEAAccrEJ5fh0U5g==
   dependencies:
-    "@jimp/core" "1.7.0"
-    "@jimp/types" "1.7.0"
-    pngjs "^7.0.0"
+    "@jimp/core" "2.3.0"
+    "@jimp/jpeg-js" "2.3.0"
+    "@jimp/types" "2.3.0"
 
-"@jimp/js-tiff@1.7.0":
-  version "1.7.0"
-  resolved "https://registry.yarnpkg.com/@jimp/js-tiff/-/js-tiff-1.7.0.tgz#60a4373247b2af8f34e012376ea3834c246cbba1"
-  integrity sha512-btbQHntlAsUl9iP9Ta7zTucZKAtA6gi//jfSB0cxr9dOLAyZmqO8diQk7HoxXeiOKayu+TZXV8pVwd93j27qrQ==
+"@jimp/js-png@2.3.0":
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/@jimp/js-png/-/js-png-2.3.0.tgz#4898def1ebcc6bd33f5cb2471d76f588fb25e170"
+  integrity sha512-ConPTOd7wxKqfo0Wm2eaEed9wAl+SqIQy8J4Q3T0pSCsNmBk78Gqdl0TnuPRtYY3H0kJ6yAEYWwwyatl1EA80w==
   dependencies:
-    "@jimp/core" "1.7.0"
-    "@jimp/types" "1.7.0"
+    "@jimp/core" "2.3.0"
+    "@jimp/pngjs" "2.3.0"
+    "@jimp/types" "2.3.0"
+
+"@jimp/js-tiff@2.3.0":
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/@jimp/js-tiff/-/js-tiff-2.3.0.tgz#7c88e77c41bd6aacc499cf41081eec62e24f0eef"
+  integrity sha512-jTbs3/mjrace258gyfb+7dbH07V+h4CFKFpBOfA3NwIkBOqcjWHyVMcTEY78kKLzpI8LPrB7aqA4t3iXiAvtLQ==
+  dependencies:
+    "@jimp/core" "2.3.0"
+    "@jimp/types" "2.3.0"
+    buffer "^6.0.3"
     utif2 "^4.1.0"
 
-"@jimp/plugin-blit@1.7.0":
-  version "1.7.0"
-  resolved "https://registry.yarnpkg.com/@jimp/plugin-blit/-/plugin-blit-1.7.0.tgz#1f98dba9e87f39bea8de93774cfb828b65ca0023"
-  integrity sha512-Tw/gAOOYghZnLfbIodR83wCQFSipniB+GTUMO9zHxDzPPj0T//hUKmDfH3husWVDyHJis28VAdydSb2D+5h+EQ==
+"@jimp/plugin-blit@2.3.0":
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/@jimp/plugin-blit/-/plugin-blit-2.3.0.tgz#5187b1a8c402d8c90df578c25e5b5c73c4c45f2f"
+  integrity sha512-WpnptJ4SO6o9YQj3DguwM0fjBwwIjN6xgi0EfIuuiQKANDH7pKDmiyAn7jR89x29+BEksYf5yG6XC2qYkYKRVw==
   dependencies:
-    "@jimp/types" "1.7.0"
-    "@jimp/utils" "1.7.0"
+    "@jimp/types" "2.3.0"
+    "@jimp/utils" "2.3.0"
     zod "^4.6.7"
 
-"@jimp/plugin-blur@1.7.0":
-  version "1.7.0"
-  resolved "https://registry.yarnpkg.com/@jimp/plugin-blur/-/plugin-blur-1.7.0.tgz#501622c47da5998f8170df6b935d4cee638f086e"
-  integrity sha512-PtXZR6bjd7oQsrTNmcOmhasnKZjvmbR1Q5E/8GbkmDDBeg2Fw1+2g/fTjxt7TJM0fgFpMO8iCE6HBd8H5c0bfg==
+"@jimp/plugin-blur@2.3.0":
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/@jimp/plugin-blur/-/plugin-blur-2.3.0.tgz#d7ef39e79d2b29ab8962304981eb2992cb470d76"
+  integrity sha512-qm1ueO4txUeR37qdJG+2Lp8QRtFOs1QQ3LA0GMErGbBJrPRSxPnpIHJbgy0i8AIytyE+2bmW60uzT6wnK7wZjA==
   dependencies:
-    "@jimp/core" "1.7.0"
-    "@jimp/utils" "1.7.0"
-
-"@jimp/plugin-circle@1.7.0":
-  version "1.7.0"
-  resolved "https://registry.yarnpkg.com/@jimp/plugin-circle/-/plugin-circle-1.7.0.tgz#f183de83df8d4ca57e2b4c90bc2823184b5acdb2"
-  integrity sha512-8jrIVEM3HIR/ON8Md9gJk/i/vWoAsPR2khOMNi9VNxu0docQPEzVppUw3SIeqol3ejDuDfZymhorHKrh6Q1rXg==
-  dependencies:
-    "@jimp/types" "1.7.0"
+    "@jimp/core" "2.3.0"
+    "@jimp/utils" "2.3.0"
     zod "^4.6.7"
 
-"@jimp/plugin-color@1.7.0":
-  version "1.7.0"
-  resolved "https://registry.yarnpkg.com/@jimp/plugin-color/-/plugin-color-1.7.0.tgz#8446f0e4af04db90a14c1b5b2038d4d8964bc5e7"
-  integrity sha512-2bIJfTZEy2vprah4OibZ7xQlCTGlVgLFSbemj591l9WmPnwsoeMbp8aN96hMAiL7H5wYVgtPxDmDhPcCG2uETg==
+"@jimp/plugin-border@2.3.0":
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/@jimp/plugin-border/-/plugin-border-2.3.0.tgz#53a14ab26353c39fa2d77ff0b6799c9dbcf55537"
+  integrity sha512-nvKq4Er1RrGMo6KjgVGAWTtgm7YknIA2bunOy/06dgXl0cetOwgi9i+mZ1cIASJ8aB0gYnhbS0cSwgQRiKJj9w==
   dependencies:
-    "@jimp/core" "1.7.0"
-    "@jimp/types" "1.7.0"
-    "@jimp/utils" "1.7.0"
-    tinycolor2 "^1.6.0"
+    "@jimp/types" "2.3.0"
+    "@jimp/utils" "2.3.0"
+    buffer "^6.0.3"
     zod "^4.6.7"
 
-"@jimp/plugin-contain@1.7.0":
-  version "1.7.0"
-  resolved "https://registry.yarnpkg.com/@jimp/plugin-contain/-/plugin-contain-1.7.0.tgz#695cf234c39803d4fd2e8a609a36dc930b531b44"
-  integrity sha512-TFYN07kcxkbtrWBsIYKfg17DooYS41EQSXi+x+2C69q2atVM36diHg2mAwwuk5AD8tahObMkiopQQo8a5nwteA==
+"@jimp/plugin-circle@2.3.0":
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/@jimp/plugin-circle/-/plugin-circle-2.3.0.tgz#c5f055b3eb3cd08e2d415bdc92a2928454f0fa36"
+  integrity sha512-ZkVFyp/8eDwYx6Ssqs/Kwi5GyypOWSZ31DjAMum2yePFlqhpn86chgSe2gkb5Zm4/AXM2o0WaEhP14+lQCprug==
   dependencies:
-    "@jimp/core" "1.7.0"
-    "@jimp/plugin-blit" "1.7.0"
-    "@jimp/plugin-resize" "1.7.0"
-    "@jimp/types" "1.7.0"
-    "@jimp/utils" "1.7.0"
+    "@jimp/types" "2.3.0"
     zod "^4.6.7"
 
-"@jimp/plugin-cover@1.7.0":
-  version "1.7.0"
-  resolved "https://registry.yarnpkg.com/@jimp/plugin-cover/-/plugin-cover-1.7.0.tgz#3b8d405f49fa58327180d54d67decb010362ccee"
-  integrity sha512-wDzLRbmWLx/7/iBTlFPutgqRJobjZS8LgzSBn91BzHfeKd93hQFL25Bz2pMHyU8mO1DHA435Z2yy7smS3cnP2A==
+"@jimp/plugin-color@2.3.0":
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/@jimp/plugin-color/-/plugin-color-2.3.0.tgz#fe7d42aaf6ea6dcef1826f89c413d058a6257e1e"
+  integrity sha512-6YchKNmI6tkZDNpTpx1UggBvcmT6NMo1pi52zw7xPuIXn4ecLKb/oQJoPCR7072BqFJXAc8i/rPN129AFPwuQw==
   dependencies:
-    "@jimp/core" "1.7.0"
-    "@jimp/plugin-crop" "1.7.0"
-    "@jimp/plugin-resize" "1.7.0"
-    "@jimp/types" "1.7.0"
+    "@jimp/core" "2.3.0"
+    "@jimp/types" "2.3.0"
+    "@jimp/utils" "2.3.0"
+    buffer "^6.0.3"
     zod "^4.6.7"
 
-"@jimp/plugin-crop@1.7.0":
-  version "1.7.0"
-  resolved "https://registry.yarnpkg.com/@jimp/plugin-crop/-/plugin-crop-1.7.0.tgz#1c4313a2b8603cb57898fa7b9b591a72be91346e"
-  integrity sha512-IdS0d9C4gfPf99bVut/oeb03Digz7Z7rDe5ZiPJ5oeS/S6WasCIPcfNDIXBbrnz0oL92/snSsBJ3+780dJ+CEQ==
+"@jimp/plugin-contain@2.3.0":
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/@jimp/plugin-contain/-/plugin-contain-2.3.0.tgz#f8810e7698d87cfc5796f75233187750c83fa940"
+  integrity sha512-e+0Rhdu/nw1U6bc2RPyaA3S6o0syFH2c/b+VFmw9qLR8e6u5CAkXantq7kNVcTKLpmi5R79a0YaYPZXOapkkig==
   dependencies:
-    "@jimp/core" "1.7.0"
-    "@jimp/types" "1.7.0"
-    "@jimp/utils" "1.7.0"
+    "@jimp/core" "2.3.0"
+    "@jimp/plugin-blit" "2.3.0"
+    "@jimp/plugin-resize" "2.3.0"
+    "@jimp/types" "2.3.0"
+    "@jimp/utils" "2.3.0"
     zod "^4.6.7"
 
-"@jimp/plugin-displace@1.7.0":
-  version "1.7.0"
-  resolved "https://registry.yarnpkg.com/@jimp/plugin-displace/-/plugin-displace-1.7.0.tgz#cca59e5b93c846522cd7eef6776f9346cac40387"
-  integrity sha512-2Rfd/CbufqEzuMVOYpcm3wd+yyWq8f0/OSPxn6Xdq2UBYxAvxsb8aJS+BAGMGSglZ4Tysw5o6mOIfI1FNJlfjQ==
+"@jimp/plugin-cover@2.3.0":
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/@jimp/plugin-cover/-/plugin-cover-2.3.0.tgz#ddabe4d0101e8f91d5709ffc36b3553d6dfd411d"
+  integrity sha512-GNyLmri6YNeYbyFKX1fdFl18pGn13RdLtreTl86kn7OKuE8wWi6WWKKwtesNGHVFQ3T/Z5jO67b/uA1E2KCfSw==
   dependencies:
-    "@jimp/types" "1.7.0"
-    "@jimp/utils" "1.7.0"
+    "@jimp/core" "2.3.0"
+    "@jimp/plugin-crop" "2.3.0"
+    "@jimp/plugin-resize" "2.3.0"
+    "@jimp/types" "2.3.0"
     zod "^4.6.7"
 
-"@jimp/plugin-dither@1.7.0":
-  version "1.7.0"
-  resolved "https://registry.yarnpkg.com/@jimp/plugin-dither/-/plugin-dither-1.7.0.tgz#19dc9d2dd5455bf7a1f9ff50f63c55d1dd8bd01c"
-  integrity sha512-k3yN/xp+KIhdaZ21o/oQuxKpWyg10CZ9cDgTLgVo7NnrcwhevsadYSkKkEMcLIYNxgXbNLFy2qkYWN9gmlZNxg==
+"@jimp/plugin-crop@2.3.0":
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/@jimp/plugin-crop/-/plugin-crop-2.3.0.tgz#a0611469b558c2197b61f1c5d032a2fb8ab0a4db"
+  integrity sha512-o2siSc+Ita56lEqfgRgnqDYnQcCk9+E7R5shxbHRlXjUdHFqOAWRB6UAjUP/w3+Vxbw+vmO2K5QDbLa/U+zuPA==
   dependencies:
-    "@jimp/types" "1.7.0"
-
-"@jimp/plugin-fisheye@1.7.0":
-  version "1.7.0"
-  resolved "https://registry.yarnpkg.com/@jimp/plugin-fisheye/-/plugin-fisheye-1.7.0.tgz#b82bea7a99e7675c03eb6809dc9e42e00c6a6a8e"
-  integrity sha512-Jj5sHg8G5HUtxTlX+R9+nYpoFkbU2Hb2gv8B/FVcnhLCRgV2QV6ZpAUf+e08AXNQ0bN+QLVil+Zg/hnyW9GTzQ==
-  dependencies:
-    "@jimp/types" "1.7.0"
-    "@jimp/utils" "1.7.0"
+    "@jimp/core" "2.3.0"
+    "@jimp/types" "2.3.0"
+    "@jimp/utils" "2.3.0"
+    buffer "^6.0.3"
     zod "^4.6.7"
 
-"@jimp/plugin-flip@1.7.0":
-  version "1.7.0"
-  resolved "https://registry.yarnpkg.com/@jimp/plugin-flip/-/plugin-flip-1.7.0.tgz#2e7dcf656d81b4e1b2604566ac41e65b35e971ec"
-  integrity sha512-1R66uu52u0jQtYuMsRj5HiSpOFSXZx13LnzZ+2PnjZTR80KZks/HSVA2kF9EfN0fPYdq4xXPN6WYQOCOhZ48yg==
+"@jimp/plugin-displace@2.3.0":
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/@jimp/plugin-displace/-/plugin-displace-2.3.0.tgz#2eda36d4b26e25efe6f00403318e398e8e9570b6"
+  integrity sha512-lBEzjVMONuKBzf+ZLc7N2fqSOG+D/hUr6cAvMOq5a+ixK29foh21lmq46wcrphOqkRRpt7bZjgTbiLcvkAE8lg==
   dependencies:
-    "@jimp/types" "1.7.0"
+    "@jimp/types" "2.3.0"
+    "@jimp/utils" "2.3.0"
     zod "^4.6.7"
 
-"@jimp/plugin-hash@1.7.0":
-  version "1.7.0"
-  resolved "https://registry.yarnpkg.com/@jimp/plugin-hash/-/plugin-hash-1.7.0.tgz#9467b6932a34cef7841310e7b1caec598c61ec30"
-  integrity sha512-FWrpI3h/y6YlVGjFzioWe2t1LOVr2gJIhqaNt7NEGude+YGD8xlr49bZccEbD1+611cN++PVq9XpgZXKipXIZA==
+"@jimp/plugin-dither@2.3.0":
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/@jimp/plugin-dither/-/plugin-dither-2.3.0.tgz#326e0764966237d9b967696f328703f3c0c9fea6"
+  integrity sha512-mIdveJileCRaxzb6ASfjDQ68krr2qm0dYYPTqXA5qbDbBe2YDALjV6P7HiPAgY2X5Ls2WfRB/ZeWFMRWTx1H7g==
   dependencies:
-    "@jimp/core" "1.7.0"
-    "@jimp/js-bmp" "1.7.0"
-    "@jimp/js-jpeg" "1.7.0"
-    "@jimp/js-png" "1.7.0"
-    "@jimp/js-tiff" "1.7.0"
-    "@jimp/plugin-color" "1.7.0"
-    "@jimp/plugin-resize" "1.7.0"
-    "@jimp/types" "1.7.0"
-    "@jimp/utils" "1.7.0"
+    "@jimp/types" "2.3.0"
+    zod "^4.6.7"
+
+"@jimp/plugin-draw@2.3.0":
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/@jimp/plugin-draw/-/plugin-draw-2.3.0.tgz#b4744675167bc49af0342020c7ce02ad36980931"
+  integrity sha512-UGHU5owKgVMVnvPd9b8TWTVhFmQ+O2GGmcuhxLFUx8Zdup7FXqBD0wNApfAbhkJ4M+8UBP5t1QJxB99e9pBscA==
+  dependencies:
+    "@jimp/types" "2.3.0"
+    "@jimp/utils" "2.3.0"
+    zod "^4.6.7"
+
+"@jimp/plugin-fisheye@2.3.0":
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/@jimp/plugin-fisheye/-/plugin-fisheye-2.3.0.tgz#46900cf7566c965c3e6b44c231527129bd86aee1"
+  integrity sha512-+dY2AYOo6FFabjkLZYtnHp5wv+VLBdJySpjsa/O2W6sWETAY77dQzKiVXfjt9Uy1gS6vSbllBMePdAMBPKd5qw==
+  dependencies:
+    "@jimp/types" "2.3.0"
+    "@jimp/utils" "2.3.0"
+    zod "^4.6.7"
+
+"@jimp/plugin-flip@2.3.0":
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/@jimp/plugin-flip/-/plugin-flip-2.3.0.tgz#ed284b282fa974700b5ea470a2573928ec03bf84"
+  integrity sha512-0ehCLb0ZluxHcyJYjeiQrD4iP/jBmww7HGJdSkVGmOZ3t5vAKRJb3NX8hWit5QyOKZmQISTPmZYOYjAXNPvDqw==
+  dependencies:
+    "@jimp/types" "2.3.0"
+    buffer "^6.0.3"
+    zod "^4.6.7"
+
+"@jimp/plugin-hash@2.3.0":
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/@jimp/plugin-hash/-/plugin-hash-2.3.0.tgz#e9c65fe319d976b57e7ea9e6ad1e0dc23472bcd7"
+  integrity sha512-clILGpqu01u1cgySMRf5lVmQ9CKxE0nLo2tENWbo+bCJu/DsYf5R613vNfesMDRkZqknW/QT5ik4QOhbTMgQiw==
+  dependencies:
+    "@jimp/core" "2.3.0"
+    "@jimp/js-bmp" "2.3.0"
+    "@jimp/js-jpeg" "2.3.0"
+    "@jimp/js-png" "2.3.0"
+    "@jimp/js-tiff" "2.3.0"
+    "@jimp/plugin-resize" "2.3.0"
+    "@jimp/types" "2.3.0"
+    "@jimp/utils" "2.3.0"
     any-base "^1.1.0"
-
-"@jimp/plugin-mask@1.7.0":
-  version "1.7.0"
-  resolved "https://registry.yarnpkg.com/@jimp/plugin-mask/-/plugin-mask-1.7.0.tgz#7c61cd24f716478c6e38ec7f21d26d766cb33be4"
-  integrity sha512-5S7/Bx5ZikL4ZEeS9SZgXdcjUGX8Iw04AnknGoJC7JEfQMbnJOIgANVeFSFKb/hA21RXOWCSgj+NvobgZPTa3g==
-  dependencies:
-    "@jimp/types" "1.7.0"
     zod "^4.6.7"
 
-"@jimp/plugin-print@1.7.0":
-  version "1.7.0"
-  resolved "https://registry.yarnpkg.com/@jimp/plugin-print/-/plugin-print-1.7.0.tgz#4e206bfbc6f642c8bcfb2946b20a732781f36690"
-  integrity sha512-KN24S7E/tubabfyM1zwGtywABhkJPh20ouHNfLXHe/xpq5tUi/P5+L76vsyZiBQNxM+H+ZF3SRfJWAbBOiTuyw==
+"@jimp/plugin-lut@2.3.0":
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/@jimp/plugin-lut/-/plugin-lut-2.3.0.tgz#8c019061dd1eea9e55d3086e6c866fa921393fe3"
+  integrity sha512-52YgaQFbeXhRGMg9pGHWub6VJ1erEWKLLggnpVuDcHHz9WrZIRfTZmiEnO7ypuHEtM0mjIfjGdJnUW13x5LE+A==
   dependencies:
-    "@jimp/core" "1.7.0"
-    "@jimp/js-jpeg" "1.7.0"
-    "@jimp/js-png" "1.7.0"
-    "@jimp/plugin-blit" "1.7.0"
-    "@jimp/types" "1.7.0"
+    "@jimp/types" "2.3.0"
+    zod "^4.6.7"
+
+"@jimp/plugin-mask@2.3.0":
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/@jimp/plugin-mask/-/plugin-mask-2.3.0.tgz#07e6a7da8286637b65bb8216c80b0e9d7ac1086b"
+  integrity sha512-42NKsNYME/WxFsCKbl8gzdDFPPIK6yc/RAPoENeqXKqP9dhQP3WUTtSA2ibcYXEnmiOiaeIrpr8wXM7gYqI9sg==
+  dependencies:
+    "@jimp/types" "2.3.0"
+    zod "^4.6.7"
+
+"@jimp/plugin-morphology@2.3.0":
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/@jimp/plugin-morphology/-/plugin-morphology-2.3.0.tgz#9b168640af376bb423beab2a2d9c9acaa442ea90"
+  integrity sha512-bkpgDWi4R34nRZQ9kDplD0E95yEMXmMyFys3iupGzsmjkyGsx0vtGkYGaGqaNxGSVMPgHombuIaCoqjsCNDdZg==
+  dependencies:
+    "@jimp/types" "2.3.0"
+    zod "^4.6.7"
+
+"@jimp/plugin-print@2.3.0":
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/@jimp/plugin-print/-/plugin-print-2.3.0.tgz#a7c18bad85e4aac2eb460c497f1d51e4f608d2aa"
+  integrity sha512-o4BkzP2eKlGyU1oH7JP0XAMBC78qgL1LrQq99R13AFDcYMJOEEWDVbahiV/KoK+AB7KwV3jeb356wPcmh4oT8g==
+  dependencies:
+    "@jimp/core" "2.3.0"
+    "@jimp/js-jpeg" "2.3.0"
+    "@jimp/js-png" "2.3.0"
+    "@jimp/plugin-blit" "2.3.0"
+    "@jimp/plugin-draw" "2.3.0"
+    "@jimp/types" "2.3.0"
+    buffer "^6.0.3"
+    opentype.js "^2.0.0"
     parse-bmfont-ascii "^1.0.6"
     parse-bmfont-binary "^1.0.6"
     parse-bmfont-xml "^1.1.6"
-    simple-xml-to-json "^1.2.2"
+    simple-xml-to-json "^1.2.7"
     zod "^4.6.7"
 
-"@jimp/plugin-quantize@1.7.0":
-  version "1.7.0"
-  resolved "https://registry.yarnpkg.com/@jimp/plugin-quantize/-/plugin-quantize-1.7.0.tgz#e380a0620d65437e375417c8cce5974528a072c3"
-  integrity sha512-4zWY5ETVtaOyLL0F9vipksWb86qYLEti2AeUp4izK5Kn+br5DlVX4rSKQnAJKJ9SiTHpE7efwvpdxDNhCawM3w==
+"@jimp/plugin-quantize@2.3.0":
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/@jimp/plugin-quantize/-/plugin-quantize-2.3.0.tgz#9073b2ac880a205078d55a18a07d56f4d5887879"
+  integrity sha512-+eZ8FVmz30oTiBhjKUxhM62wCp0b7zZ6hbTV4MkruGtzXLICdejrzAvfpBbxGQCEejgfifQz3pmGLfKB848VpA==
   dependencies:
+    buffer "^6.0.3"
     image-q "^4.0.0"
     zod "^4.6.7"
 
-"@jimp/plugin-resize@1.7.0":
-  version "1.7.0"
-  resolved "https://registry.yarnpkg.com/@jimp/plugin-resize/-/plugin-resize-1.7.0.tgz#73240cd0cdf0c9e89a078a6bd855d8fb4fa8ab8b"
-  integrity sha512-DXxxi6Q4RuXDS+FseHwSBwmFIGkHx5lHL8dR4IpnZYgGCsVpokWS9D0COjeTif2eSafwogiQKOezlgItTRz3jg==
+"@jimp/plugin-resize@2.3.0":
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/@jimp/plugin-resize/-/plugin-resize-2.3.0.tgz#8052260a2e3536bc725e7f19b836eb759abf1c36"
+  integrity sha512-2Jo8paDklTHNCkZhFe+qG+4hg5auaaDUhm+j/RV8vn0X3dHF7VdCngGSfDxaCFajwMXZAqiJM0ATXxJ6hRcprQ==
   dependencies:
-    "@jimp/core" "1.7.0"
-    "@jimp/types" "1.7.0"
+    "@jimp/core" "2.3.0"
+    "@jimp/types" "2.3.0"
+    buffer "^6.0.3"
     zod "^4.6.7"
 
-"@jimp/plugin-rotate@1.7.0":
-  version "1.7.0"
-  resolved "https://registry.yarnpkg.com/@jimp/plugin-rotate/-/plugin-rotate-1.7.0.tgz#3b506580b7f3856cc0c0e46b92f35adea99b0730"
-  integrity sha512-+EEiLp+uWPjqwIVAYwUks+dW2u4aeuPPoLxX6rRN3S6bpWgRhwTAs9NOa8+UKAC2o+A2+aZku53B9C1F8cINgA==
+"@jimp/plugin-rotate@2.3.0":
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/@jimp/plugin-rotate/-/plugin-rotate-2.3.0.tgz#beca1ed160596e941ae868bead03d6d6b5374711"
+  integrity sha512-r0Ie0ZVmSdt8cv/38UXKX7vGZhrTdnUatWstBpbMRPBeP386K7h1JKCr4ZFQV5Gy71e/PfyqZNNJfq7rAFFD1A==
   dependencies:
-    "@jimp/core" "1.7.0"
-    "@jimp/plugin-crop" "1.7.0"
-    "@jimp/plugin-resize" "1.7.0"
-    "@jimp/types" "1.7.0"
-    "@jimp/utils" "1.7.0"
+    "@jimp/core" "2.3.0"
+    "@jimp/plugin-resize" "2.3.0"
+    "@jimp/types" "2.3.0"
+    "@jimp/utils" "2.3.0"
+    buffer "^6.0.3"
     zod "^4.6.7"
 
-"@jimp/plugin-threshold@1.7.0":
-  version "1.7.0"
-  resolved "https://registry.yarnpkg.com/@jimp/plugin-threshold/-/plugin-threshold-1.7.0.tgz#9592841388c45f47440c659ddd1525dbcc52e50f"
-  integrity sha512-EPjQdonGhP5XxxHT4y3WQ/r2qerI4IYNDmBNOkgxkyVIgJJdO+dq6opKMIhBgt/mvixcfZ2uYQgX7jrNfrbW6Q==
+"@jimp/plugin-threshold@2.3.0":
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/@jimp/plugin-threshold/-/plugin-threshold-2.3.0.tgz#d3af0113497182042b434e46f71d05501f328590"
+  integrity sha512-8oZ8pyGUHEH9kwQtcGPOZQ7uBU5CQ0XlkRq6sZc14lHIjmZ7ffjZ/7uRy2373fn+fRrOAufACFKbxioHuY06bQ==
   dependencies:
-    "@jimp/core" "1.7.0"
-    "@jimp/plugin-color" "1.7.0"
-    "@jimp/plugin-hash" "1.7.0"
-    "@jimp/types" "1.7.0"
-    "@jimp/utils" "1.7.0"
+    "@jimp/core" "2.3.0"
+    "@jimp/plugin-color" "2.3.0"
+    "@jimp/plugin-hash" "2.3.0"
+    "@jimp/types" "2.3.0"
+    "@jimp/utils" "2.3.0"
     zod "^4.6.7"
 
-"@jimp/types@1.7.0":
-  version "1.7.0"
-  resolved "https://registry.yarnpkg.com/@jimp/types/-/types-1.7.0.tgz#1b697239ba9ff985fe99365e63c54614e8424650"
-  integrity sha512-mDM+qYNvrbQ107jacPoSuOYB+P8ANEKW1PZroAH1BZXDFRc+DmDxsJe22g6X5rwd+HQtsjvp8pxCZtO1H6AvGA==
+"@jimp/pngjs@2.3.0":
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/@jimp/pngjs/-/pngjs-2.3.0.tgz#465c6a9860ef678086988a53bd68441a4ce23d99"
+  integrity sha512-UnUwwjRS/xMGhp5rHi/ehb31HrlCjQjvbvlNbzI35l7UKzxq3e4Z4LpzUguLUKhB+D1NkVCrmThRV2bT537Pow==
+  dependencies:
+    pako "^3.0.3"
+
+"@jimp/types@2.3.0":
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/@jimp/types/-/types-2.3.0.tgz#31f199698b6e7961230a92f752d4ddce5d3f0195"
+  integrity sha512-GGjauMDpa+GrXzEyLQx3WrEHjOWyQV1zJPq5HWlaamE9O2SDrD72MOBUL2cbhldNtSYlWvvuxBdsjbotgbB4Eg==
   dependencies:
     zod "^4.6.7"
 
-"@jimp/utils@1.7.0":
-  version "1.7.0"
-  resolved "https://registry.yarnpkg.com/@jimp/utils/-/utils-1.7.0.tgz#b7ce776683736c1ebf6667b8bdedcadf3c50c9e9"
-  integrity sha512-PDc7Cx+JlB9BNWD5T8s10HzaQwokXtbECiy+xwzRk0xLBq3yBDxJKoJNNgWNeXSkacBrM1IiTRDx32S1zOpsyw==
+"@jimp/utils@2.3.0":
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/@jimp/utils/-/utils-2.3.0.tgz#3cfb23bb29eaa1893e77aa2349dc39d3e007497e"
+  integrity sha512-VcU0CakABcAoPFbnw6jNOlMIPvZMYqNXreHqdmTvuHCyW2sT5Jjmqr9upQWRMgtyBRnJyf2jPJ1xkN2XwPD3KQ==
   dependencies:
-    "@jimp/types" "1.7.0"
+    "@jimp/types" "2.3.0"
+    buffer "^6.0.3"
     tinycolor2 "^1.6.0"
+    zod "^4.6.7"
 
 "@jridgewell/gen-mapping@^0.3.12", "@jridgewell/gen-mapping@^0.3.5":
   version "0.3.13"
@@ -1444,13 +1517,14 @@
   resolved "https://registry.yarnpkg.com/@sqltools/formatter/-/formatter-1.2.5.tgz#3abc203c79b8c3e90fd6c156a0c62d5403520e12"
   integrity sha512-Uy0+khmZqUrUGm5dmMqVlnvufZRSK0FbYzVgp0UMstm+F5+W2/jnEEQyc9vo1ZR/E5ZI/B1WjjoTqBqwJL6Krw==
 
-"@tokenizer/inflate@^0.4.1":
-  version "0.4.1"
-  resolved "https://registry.yarnpkg.com/@tokenizer/inflate/-/inflate-0.4.1.tgz#fa6cdb8366151b3cc8426bf9755c1ea03a2fba08"
-  integrity sha512-2mAv+8pkG6GIZiF1kNg1jAjh27IDxEPKwdGul3snfztFerfPGI1LjDezZp3i7BElXompqEtPmoPx6c2wgtWsOA==
+"@tokenizer/inflate@^0.6.0":
+  version "0.6.1"
+  resolved "https://registry.yarnpkg.com/@tokenizer/inflate/-/inflate-0.6.1.tgz#33a6408929b2cac1f64165d9b35620c00b931e7e"
+  integrity sha512-EuqSyHdOXN61cc5/rsW6uUn1TJZJGZr56jlkUbsLwVJ6uHgvwQyFkYfOCf+zzPFAYjftPk1WeJnEhpLVvzbm1A==
   dependencies:
     debug "^4.4.3"
-    token-types "^6.1.1"
+    strtok3 "^10.8.0"
+    token-types "^6.2.0"
 
 "@tokenizer/token@^0.3.0":
   version "0.3.0"
@@ -2288,7 +2362,7 @@ bl@^4.0.3:
     inherits "^2.0.4"
     readable-stream "^3.4.0"
 
-bmp-ts@^1.0.9:
+bmp-ts@^1.2.0:
   version "1.2.0"
   resolved "https://registry.yarnpkg.com/bmp-ts/-/bmp-ts-1.2.0.tgz#f5621febfeb2728968187d0dfd4fac9bf909d04e"
   integrity sha512-+4SpFsTOqmFCmfhyDRVp1p9B6TTKmMXalz3HQDI8KZnK5EK0C1HqxLyHcTL/AMivqy0jrd74JLQ1sTbsl4cwIA==
@@ -2366,6 +2440,14 @@ buffer@^5.5.0:
   dependencies:
     base64-js "^1.3.1"
     ieee754 "^1.1.13"
+
+buffer@^6.0.3:
+  version "6.0.3"
+  resolved "https://registry.yarnpkg.com/buffer/-/buffer-6.0.3.tgz#2ace578459cc8fbe2a70aaa8f52ee63b6a74c6c6"
+  integrity sha512-FTiCpNxtwiZZHEZbcbTIcZjERVICn9yq/pDFkTl95/AxzD1naBctN7YO68riM/gLSDY7sdrMby8hofADYuuqOA==
+  dependencies:
+    base64-js "^1.3.1"
+    ieee754 "^1.2.1"
 
 bundle-name@^4.1.0:
   version "4.1.1"
@@ -3326,6 +3408,11 @@ fecha@^4.2.0:
   resolved "https://registry.yarnpkg.com/fecha/-/fecha-4.2.3.tgz#4d9ccdbc61e8629b259fdca67e65891448d569fd"
   integrity sha512-OP2IUU6HeYKJi3i0z4A19kHMQoLVs4Hc+DPqqxI2h/DPZHTm/vjsfC6P0b4jCMy14XizLBqvndQ+UilD7707Jw==
 
+fflate@^0.8.3:
+  version "0.8.4"
+  resolved "https://registry.yarnpkg.com/fflate/-/fflate-0.8.4.tgz#a30a20ba2cadec377d4a029cb9e530e9af10c880"
+  integrity sha512-31zLjOeUJqsPvFbeH42HtJbWsD1yuoqmx8qkBr34rC7FbWbN8R8wdFydoXLcT2zM+LjOdXZxUQ6e7lcub5vuoQ==
+
 figures@^1.7.0:
   version "1.7.0"
   resolved "https://registry.yarnpkg.com/figures/-/figures-1.7.0.tgz#cbe1e3affcf1cd44b80cadfed28dc793a9701d2e"
@@ -3369,15 +3456,15 @@ file-stream-rotator@^0.6.1:
   dependencies:
     moment "^2.29.1"
 
-file-type@^21.3.3:
-  version "21.3.4"
-  resolved "https://registry.yarnpkg.com/file-type/-/file-type-21.3.4.tgz#e3f902faee8ec4aa152909fc902a7a77f9c06725"
-  integrity sha512-Ievi/yy8DS3ygGvT47PjSfdFoX+2isQueoYP1cntFW1JLYAuS4GD7NUPGg4zv2iZfV52uDyk5w5Z0TdpRS6Q1g==
+file-type@^22.3.0:
+  version "22.3.0"
+  resolved "https://registry.yarnpkg.com/file-type/-/file-type-22.3.0.tgz#cb5ad3c202d48e0973f4f5e3c60b180045321f52"
+  integrity sha512-PrPedgnnWl5bWz3JHgar0QSzRvzeyFh7dZ9JpYOgcPZu4KALS9zw4MMa6qXRYyjeBsAlpaWB2boLuG991+0HIQ==
   dependencies:
-    "@tokenizer/inflate" "^0.4.1"
-    strtok3 "^10.3.4"
-    token-types "^6.1.1"
-    uint8array-extras "^1.4.0"
+    "@tokenizer/inflate" "^0.6.0"
+    strtok3 "^10.6.3"
+    token-types "^6.1.2"
+    uint8array-extras "^1.6.0"
 
 fill-range@^7.1.1:
   version "7.1.1"
@@ -3547,14 +3634,6 @@ get-stream@^9.0.0:
   dependencies:
     "@sec-ant/readable-stream" "^0.4.1"
     is-stream "^4.0.1"
-
-gifwrap@^0.10.1:
-  version "0.10.1"
-  resolved "https://registry.yarnpkg.com/gifwrap/-/gifwrap-0.10.1.tgz#9ed46a5d51913b482d4221ce9c727080260b681e"
-  integrity sha512-2760b1vpJHNmLzZ/ubTtNnEx5WApN/PYWJvXvgS+tL1egTTthayFYIQQNi136FLEDcN/IyEY2EcGpIITD6eYUw==
-  dependencies:
-    image-q "^4.0.0"
-    omggif "^1.0.10"
 
 github-from-package@0.0.0:
   version "0.0.0"
@@ -4553,43 +4632,43 @@ jest@^30.5.2:
     import-local "^3.2.0"
     jest-cli "30.5.2"
 
-jimp@^1.6.1:
-  version "1.7.0"
-  resolved "https://registry.yarnpkg.com/jimp/-/jimp-1.7.0.tgz#894303b03a27745b0f4a20a8e3cb2933ad8a4110"
-  integrity sha512-qXVbK4k/Aseoyt2XUIkZ/DhUfuzr8oQ3TkLMFCg7lthRGJWOCRnkQNk2kTG5XhBxyijKsHkCRL+TYDo4EZTZrw==
+jimp@^2.3.0:
+  version "2.3.0"
+  resolved "https://registry.yarnpkg.com/jimp/-/jimp-2.3.0.tgz#420b78869cf2f329ed88fa3233b70f7c8028bfdf"
+  integrity sha512-lkhbg2SnkwwvCXT3HW5WbG1D4GKpK7tVrG852mnLvEuNcPDZ5DEDqK8N7UofDZ61ITR1uRlRmOwDIu6WIlShmw==
   dependencies:
-    "@jimp/core" "1.7.0"
-    "@jimp/diff" "1.7.0"
-    "@jimp/js-bmp" "1.7.0"
-    "@jimp/js-gif" "1.7.0"
-    "@jimp/js-jpeg" "1.7.0"
-    "@jimp/js-png" "1.7.0"
-    "@jimp/js-tiff" "1.7.0"
-    "@jimp/plugin-blit" "1.7.0"
-    "@jimp/plugin-blur" "1.7.0"
-    "@jimp/plugin-circle" "1.7.0"
-    "@jimp/plugin-color" "1.7.0"
-    "@jimp/plugin-contain" "1.7.0"
-    "@jimp/plugin-cover" "1.7.0"
-    "@jimp/plugin-crop" "1.7.0"
-    "@jimp/plugin-displace" "1.7.0"
-    "@jimp/plugin-dither" "1.7.0"
-    "@jimp/plugin-fisheye" "1.7.0"
-    "@jimp/plugin-flip" "1.7.0"
-    "@jimp/plugin-hash" "1.7.0"
-    "@jimp/plugin-mask" "1.7.0"
-    "@jimp/plugin-print" "1.7.0"
-    "@jimp/plugin-quantize" "1.7.0"
-    "@jimp/plugin-resize" "1.7.0"
-    "@jimp/plugin-rotate" "1.7.0"
-    "@jimp/plugin-threshold" "1.7.0"
-    "@jimp/types" "1.7.0"
-    "@jimp/utils" "1.7.0"
-
-jpeg-js@^0.4.4:
-  version "0.4.4"
-  resolved "https://registry.yarnpkg.com/jpeg-js/-/jpeg-js-0.4.4.tgz#a9f1c6f1f9f0fa80cdb3484ed9635054d28936aa"
-  integrity sha512-WZzeDOEtTOBK4Mdsar0IqEU5sMr3vSV2RqkAIzUEV2BHnUfKGyswWFPFwK5EeDo93K3FohSHbLAjj0s1Wzd+dg==
+    "@jimp/core" "2.3.0"
+    "@jimp/diff" "2.3.0"
+    "@jimp/js-bmp" "2.3.0"
+    "@jimp/js-gif" "2.3.0"
+    "@jimp/js-ico" "2.3.0"
+    "@jimp/js-jpeg" "2.3.0"
+    "@jimp/js-png" "2.3.0"
+    "@jimp/js-tiff" "2.3.0"
+    "@jimp/plugin-blit" "2.3.0"
+    "@jimp/plugin-blur" "2.3.0"
+    "@jimp/plugin-border" "2.3.0"
+    "@jimp/plugin-circle" "2.3.0"
+    "@jimp/plugin-color" "2.3.0"
+    "@jimp/plugin-contain" "2.3.0"
+    "@jimp/plugin-cover" "2.3.0"
+    "@jimp/plugin-crop" "2.3.0"
+    "@jimp/plugin-displace" "2.3.0"
+    "@jimp/plugin-dither" "2.3.0"
+    "@jimp/plugin-draw" "2.3.0"
+    "@jimp/plugin-fisheye" "2.3.0"
+    "@jimp/plugin-flip" "2.3.0"
+    "@jimp/plugin-hash" "2.3.0"
+    "@jimp/plugin-lut" "2.3.0"
+    "@jimp/plugin-mask" "2.3.0"
+    "@jimp/plugin-morphology" "2.3.0"
+    "@jimp/plugin-print" "2.3.0"
+    "@jimp/plugin-quantize" "2.3.0"
+    "@jimp/plugin-resize" "2.3.0"
+    "@jimp/plugin-rotate" "2.3.0"
+    "@jimp/plugin-threshold" "2.3.0"
+    "@jimp/types" "2.3.0"
+    "@jimp/utils" "2.3.0"
 
 js-tokens@^4.0.0:
   version "4.0.0"
@@ -5172,11 +5251,6 @@ object-inspect@^1.13.3, object-inspect@^1.13.4:
   resolved "https://registry.yarnpkg.com/object-inspect/-/object-inspect-1.14.0.tgz#8d373f7293f9d0ba656de41bdb7a55992255af46"
   integrity sha512-IVgHNlp/jwQX271+Xzoq9LZNTWXxZK+cEOrGBOBxXNbn7fapnZ+Ts6TVMgNOuAezwG2wdtnMX97tTPK6VEnuOQ==
 
-omggif@^1.0.10:
-  version "1.0.10"
-  resolved "https://registry.yarnpkg.com/omggif/-/omggif-1.0.10.tgz#ddaaf90d4a42f532e9e7cb3a95ecdd47f17c7b19"
-  integrity sha512-LMJTtvgc/nugXj0Vcrrs68Mn2D1r0zf630VNtqtpI1FEO7e+O9FP4gqs9AcnBaSEeoHIPm28u6qgPR0oyEpGSw==
-
 on-finished@^2.4.1:
   version "2.4.2"
   resolved "https://registry.yarnpkg.com/on-finished/-/on-finished-2.4.2.tgz#6932b04b95bf6a4828201db10af75fe5c9c38b73"
@@ -5230,6 +5304,11 @@ open@^11.0.0:
     is-inside-container "^1.0.0"
     powershell-utils "^0.2.1"
     wsl-utils "^1.0.0"
+
+opentype.js@^2.0.0:
+  version "2.0.0"
+  resolved "https://registry.yarnpkg.com/opentype.js/-/opentype.js-2.0.0.tgz#b87fcec8107075aabb6f50fe5e6bb4d8db6c8c7d"
+  integrity sha512-kCyjv6xdDY1W/jLWZ/L3QhhTlKUqDZMQ5+Jdlw12b3dXkKNpYBqqlMMj0YDQPShWFTMwgZI1hG14kN3XUDSg/A==
 
 optionator@^0.9.3:
   version "0.9.4"
@@ -5327,6 +5406,11 @@ pako@^1.0.11:
   version "1.0.11"
   resolved "https://registry.yarnpkg.com/pako/-/pako-1.0.11.tgz#6c9599d340d54dfd3946380252a35705a6b992bf"
   integrity sha512-4hLB8Py4zZce5s4yd9XzopqwVv/yGNhV1Bl8NTmCq1763HeK2+EwVTv+leGeL13Dnh2wfbqowVPXCIO0z4taYw==
+
+pako@^3.0.3:
+  version "3.0.3"
+  resolved "https://registry.yarnpkg.com/pako/-/pako-3.0.3.tgz#c8cc604432e09f01a505abc2dbd3800db71a17d5"
+  integrity sha512-tmrebBBYI5FOw8QICGwJNqE8fotC8R+gwcxOvoFNv+GKehOI6Lc6YBolNcQNnC4v96l1wt7rh102ifD4kVeZAQ==
 
 parent-module@^1.0.0:
   version "1.0.1"
@@ -5455,11 +5539,6 @@ pngjs@^6.0.0:
   version "6.0.0"
   resolved "https://registry.yarnpkg.com/pngjs/-/pngjs-6.0.0.tgz#ca9e5d2aa48db0228a52c419c3308e87720da821"
   integrity sha512-TRzzuFRRmEoSW/p1KVAmiOgPco2Irlah+bGFCeNfJXxxYGwSw7YwAOAcd7X28K/m5bjBWKsC29KyoMfHbypayg==
-
-pngjs@^7.0.0:
-  version "7.0.0"
-  resolved "https://registry.yarnpkg.com/pngjs/-/pngjs-7.0.0.tgz#a8b7446020ebbc6ac739db6c5415a65d17090e26"
-  integrity sha512-LKWqWJRhstyYo9pGvgor/ivk2w94eSjE3RGVuzLGlr3NmD8bf7RcYGze1mNdEHRP6TRP6rMuDHk5t44hnTRyow==
 
 powershell-utils@^0.2.0, powershell-utils@^0.2.1:
   version "0.2.1"
@@ -5934,7 +6013,7 @@ simple-get@^4.0.0:
     once "^1.3.1"
     simple-concat "^1.0.0"
 
-simple-xml-to-json@^1.2.2:
+simple-xml-to-json@^1.2.7:
   version "1.2.7"
   resolved "https://registry.yarnpkg.com/simple-xml-to-json/-/simple-xml-to-json-1.2.7.tgz#06cec527ebc85db6d4d0eefab7cddfbfa384cf84"
   integrity sha512-mz9VXphOxQWX3eQ/uXCtm6upltoN0DLx8Zb5T4TFC4FHB7S9FDPGre8CfLWqPWQQH/GrQYd2AXhhVM5LDpYx6Q==
@@ -6142,7 +6221,7 @@ strip-json-comments@~2.0.1:
   resolved "https://registry.yarnpkg.com/strip-json-comments/-/strip-json-comments-2.0.1.tgz#3c531942e908c2697c0ec344858c286c7ca0a60a"
   integrity sha512-4gB8na07fecVVkOI6Rs4e7T6NOTki5EmL7TUduTs6bu3EdnSycntVJ4re8kgZA+wx9IueI2Y11bfbgwtzuE0KQ==
 
-strtok3@^10.3.4:
+strtok3@^10.6.3, strtok3@^10.8.0:
   version "10.8.0"
   resolved "https://registry.yarnpkg.com/strtok3/-/strtok3-10.8.0.tgz#91e1c1eece6917399dafe75c3f15a419307392c5"
   integrity sha512-e6bW3fD6V01DPmcbLfNtn0cjsiHvTKS/hivgbzqYMfHb/nLes4QQ0H5QBxlkPQayF4xv08AvlSgptGwN86Eemw==
@@ -6330,7 +6409,7 @@ toidentifier@~1.0.1:
   resolved "https://registry.yarnpkg.com/toidentifier/-/toidentifier-1.0.1.tgz#3be34321a88a820ed1bd80dfaa33e479fbb8dd35"
   integrity sha512-o5sSPKEkg/DIQNmH43V0/uerLrpzVedkUh8tGNvaeXpfpuwjKenlSox/2O/BTlZUtEe+JG7s5YhEz608PlAHRA==
 
-token-types@^6.1.1:
+token-types@^6.1.2, token-types@^6.2.0:
   version "6.2.0"
   resolved "https://registry.yarnpkg.com/token-types/-/token-types-6.2.0.tgz#0c32d85bb7918555e20c9002f2abcd4e7fe74fa5"
   integrity sha512-s9euYHM//T3loJtbNUYdbAzsMlvKBeRS+XCLFy+UGosMQH19Hwjap5k19i4PPAEJJBsVIpMpVTxl4fIqCuNfUg==
@@ -6482,7 +6561,7 @@ uglify-js@^3.1.4:
   resolved "https://registry.yarnpkg.com/uglify-js/-/uglify-js-3.19.3.tgz#82315e9bbc6f2b25888858acd1fff8441035b77f"
   integrity sha512-v3Xu+yuwBXisp6QYTcH4UbH+xYJXqnq2m/LtQVWKWzYc1iehYnLixoQDN9FH6/j9/oybfd6W9Ghwkl8+UMKTKQ==
 
-uint8array-extras@^1.4.0:
+uint8array-extras@^1.6.0:
   version "1.6.0"
   resolved "https://registry.yarnpkg.com/uint8array-extras/-/uint8array-extras-1.6.0.tgz#ab895526255bddd698e75a02992ee73f1b112ebe"
   integrity sha512-8iAasVS4wUx0gPLjH8Xtz2PeDzTSiy8QiLGu2DT3X5GU+egFEQhpnbtkehbAwjvDcxIERmCYcysiODFmE3Ud0Q==
