@@ -23,7 +23,7 @@ import PurgeMultidrops from "../timers/PurgeMultidrops";
 
 export class CoreClient extends Client {
     private static _commandItems: ICommandItem[];
-    private static _eventExecutors: EventExecutors;
+    private static _eventExecutors: EventExecutors = CoreClient.createEventExecutors();
     private static _buttonEvents: IButtonEventItem[];
     private static _stringDropdowns: StringDropdownEventItem[];
 
@@ -38,6 +38,23 @@ export class CoreClient extends Client {
 
     public static get commandItems(): ICommandItem[] {
         return this._commandItems;
+    }
+
+    private static createEventExecutors(): EventExecutors {
+        return {
+            ChannelCreate: [],
+            ChannelDelete: [],
+            ChannelUpdate: [],
+            GuildBanAdd: [],
+            GuildBanRemove: [],
+            GuildCreate: [],
+            GuildMemberAdd: [],
+            GuildMemberRemove: [],
+            GuildMemebrUpdate: [],
+            MessageCreate: [],
+            MessageDelete: [],
+            MessageUpdate: [],
+        };
     }
 
     public static get eventExecutors(): EventExecutors {
@@ -127,255 +144,51 @@ export class CoreClient extends Client {
     }
 
     public static RegisterChannelCreateEvent(fn: (channel: NonThreadGuildBasedChannel) => void) {
-        if (this._eventExecutors) {
-            this._eventExecutors.ChannelCreate.push(fn);
-        } else {
-            this._eventExecutors = {
-                ChannelCreate: [ fn ],
-                ChannelDelete: [],
-                ChannelUpdate: [],
-                GuildBanAdd: [],
-                GuildBanRemove: [],
-                GuildCreate: [],
-                GuildMemberAdd: [],
-                GuildMemberRemove: [],
-                GuildMemebrUpdate: [],
-                MessageCreate: [],
-                MessageDelete: [],
-                MessageUpdate: [],
-            };
-        }
+        CoreClient._eventExecutors.ChannelCreate.push(fn);
     }
 
     public static RegisterChannelDeleteEvent(fn: (channel: DMChannel | NonThreadGuildBasedChannel) => void) {
-        if (this._eventExecutors) {
-            this._eventExecutors.ChannelDelete.push(fn);
-        } else {
-            this._eventExecutors = {
-                ChannelCreate: [],
-                ChannelDelete: [ fn ],
-                ChannelUpdate: [],
-                GuildBanAdd: [],
-                GuildBanRemove: [],
-                GuildCreate: [],
-                GuildMemberAdd: [],
-                GuildMemberRemove: [],
-                GuildMemebrUpdate: [],
-                MessageCreate: [],
-                MessageDelete: [],
-                MessageUpdate: [],
-            };
-        }
+        CoreClient._eventExecutors.ChannelDelete.push(fn);
     }
 
     public static RegisterChannelUpdateEvent(fn: (channel: DMChannel | NonThreadGuildBasedChannel) => void) {
-        if (this._eventExecutors) {
-            this._eventExecutors.ChannelCreate.push(fn);
-        } else {
-            this._eventExecutors = {
-                ChannelCreate: [],
-                ChannelDelete: [],
-                ChannelUpdate: [ fn ],
-                GuildBanAdd: [],
-                GuildBanRemove: [],
-                GuildCreate: [],
-                GuildMemberAdd: [],
-                GuildMemberRemove: [],
-                GuildMemebrUpdate: [],
-                MessageCreate: [],
-                MessageDelete: [],
-                MessageUpdate: [],
-            };
-        }
+        CoreClient._eventExecutors.ChannelUpdate.push(fn);
     }
 
     public static RegisterGuildBanAddEvent(fn: (ban: GuildBan) => void) {
-        if (this._eventExecutors) {
-            this._eventExecutors.GuildBanAdd.push(fn);
-        } else {
-            this._eventExecutors = {
-                ChannelCreate: [],
-                ChannelDelete: [],
-                ChannelUpdate: [],
-                GuildBanAdd: [ fn ],
-                GuildBanRemove: [],
-                GuildCreate: [],
-                GuildMemberAdd: [],
-                GuildMemberRemove: [],
-                GuildMemebrUpdate: [],
-                MessageCreate: [],
-                MessageDelete: [],
-                MessageUpdate: [],
-            };
-        }
+        CoreClient._eventExecutors.GuildBanAdd.push(fn);
     }
 
-    public static RegisterGuildBanRemoveEvent(fn: (channel: GuildBan) => void) {
-        if (this._eventExecutors) {
-            this._eventExecutors.GuildBanRemove.push(fn);
-        } else {
-            this._eventExecutors = {
-                ChannelCreate: [],
-                ChannelDelete: [],
-                ChannelUpdate: [],
-                GuildBanAdd: [],
-                GuildBanRemove: [ fn ],
-                GuildCreate: [],
-                GuildMemberAdd: [],
-                GuildMemberRemove: [],
-                GuildMemebrUpdate: [],
-                MessageCreate: [],
-                MessageDelete: [],
-                MessageUpdate: [],
-            };
-        }
+    public static RegisterGuildBanRemoveEvent(fn: (ban: GuildBan) => void) {
+        CoreClient._eventExecutors.GuildBanRemove.push(fn);
     }
 
     public static RegisterGuildCreateEvent(fn: (guild: Guild) => void) {
-        if (this._eventExecutors) {
-            this._eventExecutors.GuildCreate.push(fn);
-        } else {
-            this._eventExecutors = {
-                ChannelCreate: [],
-                ChannelDelete: [],
-                ChannelUpdate: [],
-                GuildBanAdd: [],
-                GuildBanRemove: [],
-                GuildCreate: [ fn ],
-                GuildMemberAdd: [],
-                GuildMemberRemove: [],
-                GuildMemebrUpdate: [],
-                MessageCreate: [],
-                MessageDelete: [],
-                MessageUpdate: [],
-            };
-        }
+        CoreClient._eventExecutors.GuildCreate.push(fn);
     }
 
     public static RegisterGuildMemberAddEvent(fn: (member: GuildMember) => void) {
-        if (this._eventExecutors) {
-            this._eventExecutors.GuildMemberAdd.push(fn);
-        } else {
-            this._eventExecutors = {
-                ChannelCreate: [],
-                ChannelDelete: [],
-                ChannelUpdate: [],
-                GuildBanAdd: [],
-                GuildBanRemove: [],
-                GuildCreate: [],
-                GuildMemberAdd: [ fn ],
-                GuildMemberRemove: [],
-                GuildMemebrUpdate: [],
-                MessageCreate: [],
-                MessageDelete: [],
-                MessageUpdate: [],
-            };
-        }
+        CoreClient._eventExecutors.GuildMemberAdd.push(fn);
     }
 
     public static RegisterGuildMemberRemoveEvent(fn: (member: GuildMember | PartialGuildMember) => void) {
-        if (this._eventExecutors) {
-            this._eventExecutors.GuildMemberRemove.push(fn);
-        } else {
-            this._eventExecutors = {
-                ChannelCreate: [],
-                ChannelDelete: [],
-                ChannelUpdate: [],
-                GuildBanAdd: [],
-                GuildBanRemove: [],
-                GuildCreate: [],
-                GuildMemberAdd: [],
-                GuildMemberRemove: [ fn ],
-                GuildMemebrUpdate: [],
-                MessageCreate: [],
-                MessageDelete: [],
-                MessageUpdate: [],
-            };
-        }
+        CoreClient._eventExecutors.GuildMemberRemove.push(fn);
     }
 
     public static GuildMemebrUpdate(fn: (oldMember: GuildMember | PartialGuildMember, newMember: GuildMember) => void) {
-        if (this._eventExecutors) {
-            this._eventExecutors.GuildMemebrUpdate.push(fn);
-        } else {
-            this._eventExecutors = {
-                ChannelCreate: [],
-                ChannelDelete: [],
-                ChannelUpdate: [],
-                GuildBanAdd: [],
-                GuildBanRemove: [],
-                GuildCreate: [],
-                GuildMemberAdd: [],
-                GuildMemberRemove: [],
-                GuildMemebrUpdate: [ fn ],
-                MessageCreate: [],
-                MessageDelete: [],
-                MessageUpdate: [],
-            };
-        }
+        CoreClient._eventExecutors.GuildMemebrUpdate.push(fn);
     }
 
     public static RegisterMessageCreateEvent(fn: (message: Message<boolean>) => void) {
-        if (this._eventExecutors) {
-            this._eventExecutors.MessageCreate.push(fn);
-        } else {
-            this._eventExecutors = {
-                ChannelCreate: [],
-                ChannelDelete: [],
-                ChannelUpdate: [],
-                GuildBanAdd: [],
-                GuildBanRemove: [],
-                GuildCreate: [],
-                GuildMemberAdd: [],
-                GuildMemberRemove: [],
-                GuildMemebrUpdate: [],
-                MessageCreate: [ fn ],
-                MessageDelete: [],
-                MessageUpdate: [],
-            };
-        }
+        CoreClient._eventExecutors.MessageCreate.push(fn);
     }
 
     public static RegisterMessageDeleteEvent(fn: (message: Message<boolean> | PartialMessage) => void) {
-        if (this._eventExecutors) {
-            this._eventExecutors.MessageDelete.push(fn);
-        } else {
-            this._eventExecutors = {
-                ChannelCreate: [],
-                ChannelDelete: [],
-                ChannelUpdate: [],
-                GuildBanAdd: [],
-                GuildBanRemove: [],
-                GuildCreate: [],
-                GuildMemberAdd: [],
-                GuildMemberRemove: [],
-                GuildMemebrUpdate: [],
-                MessageCreate: [],
-                MessageDelete: [ fn ],
-                MessageUpdate: [],
-            };
-        }
+        CoreClient._eventExecutors.MessageDelete.push(fn);
     }
 
     public static RegisterMessageUpdateEvent(fn: (oldMessage: Message<boolean> | PartialMessage, newMessage: Message<boolean> | PartialMessage) => void) {
-        if (this._eventExecutors) {
-            this._eventExecutors.MessageUpdate.push(fn);
-        } else {
-            this._eventExecutors = {
-                ChannelCreate: [],
-                ChannelDelete: [],
-                ChannelUpdate: [],
-                GuildBanAdd: [],
-                GuildBanRemove: [],
-                GuildCreate: [],
-                GuildMemberAdd: [],
-                GuildMemberRemove: [],
-                GuildMemebrUpdate: [],
-                MessageCreate: [],
-                MessageDelete: [],
-                MessageUpdate: [ fn ],
-            };
-        }
+        CoreClient._eventExecutors.MessageUpdate.push(fn);
     }
 
     public static RegisterButtonEvent(buttonId: string, event: ButtonEvent, environment: Environment = Environment.All) {
