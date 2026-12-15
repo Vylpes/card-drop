@@ -6,6 +6,11 @@
 - Dependency updates and security patches; `glob` upgraded to v15 and `minimatch` to v11, `yarn audit` reports 0 vulnerabilities (#533)
 - Upgrade `jimp` from v1 to v2 (requires Node.js 22+) (#592)
 
+## 0.11.1
+
+### Bug Fixes
+- Channel, guild and guild member gateway events no longer log a `TypeError` when no handlers are registered for them; `RegisterChannelUpdateEvent` now registers to the channel update event instead of channel create (#600)
+
 ## 0.11.0
 
 ### New Features
