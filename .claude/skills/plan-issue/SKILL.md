@@ -3,8 +3,7 @@ name: plan-issue
 description: >-
   Advances a Forgejo issue one step through the planning cycle (needs/criteria →
   needs/estimate → needs/tests → needs/approval). Explores the codebase, drafts
-  the step outcome, assigns the ticket to the user, moves the needs/* label as
-  soon as the approved step lands, and raises question comments when blocked.
+  the step outcome, moves the needs/* label as soon as the approved step lands, and raises question comments when blocked.
   Use when the user points at a needs/* ticket, asks to plan an issue, progress
   criteria/estimate/test, or run the planning runner manually.
 ---
@@ -13,13 +12,13 @@ description: >-
 
 Manual counterpart to the **Forgejo planning runner**. Progress **one** `needs/*` step per run on a user-specified issue. **No implementation, branches, or PRs.**
 
-**Do not mutate Forgejo content until the user approves the draft.** There are two exceptions. First, assigning the ticket to the user at pickup. Second, posting a `question` comment when you must stop for answers (still show the questions in chat first).
+**Do not mutate Forgejo content until the user approves the draft.** The one exception is posting a `question` comment when you must stop for answers (still show the questions in chat first).
 
 ## Ticket ownership + live status
 
 When the user points you at a ticket and it is in scope:
 
-1. **Assign it to the user at pickup.** `get_authenticated_user` → `login`. If that login is not already in `assignees`, `edit_issue` with `assignees` = existing assignees + login (never drop existing assignees).
+1. **Do not assign the ticket.** Planning leaves assignees untouched; assignment happens only when development starts (`develop-issue`).
 2. **Keep `needs/*` live.** As soon as the step's draft is approved and applied, move the label to the next rung in the same pass. Don't leave it for later.
 3. **One step per run.** After that single label move, stop and report. Don't start drafting the next rung, even if it's a forward move. The user runs the skill again for the next step.
 
@@ -76,8 +75,6 @@ Use **user-forgejo**:
 If there is **no** `needs/*` label, stop and say this skill is for planning only (use `triage-issue` for idea/epic/investigation/spike/alert/incident).
 
 If `question` is present and comments show unanswered agent questions, **stop** — wait for the human reply (or continue only if they answered in chat / comments).
-
-Once confirmed in scope (has a `needs/*` other than `needs/approval`), **assign the ticket to the authenticated user now** (see *Ticket ownership*). This happens before drafting and doesn't need approval.
 
 ### Step 3: Explore codebase
 
@@ -162,13 +159,13 @@ Actions by step:
 
 `edit_issue` replaces the entire body — reconstruct fully.
 
-Do not change title, milestone, or `type/*` unless asked. Assignees: only *add* the authenticated user at pickup. Never remove anyone.
+Do not change title, milestone, or `type/*` unless asked. Do not change assignees — planning never assigns or unassigns anyone.
 
 ### Step 7: Report back
 
 Stop after this one step. Don't continue to the next rung.
 
-- Issue URL + current `needs/*` + assignee
+- Issue URL + current `needs/*`
 - What changed (body / comment / labels)
 - Next step for the human (e.g. run `plan-issue` again for the next rung, reply to questions, or remove `needs/approval` then use `develop-issue`)
 
@@ -181,7 +178,6 @@ Stop after this one step. Don't continue to the next rung.
 | Update body | `edit_issue` |
 | Labels | `add_issue_labels`, `remove_issue_label` |
 | Find label ids | `list_issues` with `labels` filter |
-| Assign | `get_authenticated_user`, `edit_issue` (`assignees`) |
 
 Read MCP tool schemas before calling.
 
