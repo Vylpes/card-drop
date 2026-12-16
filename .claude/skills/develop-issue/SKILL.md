@@ -3,7 +3,7 @@ name: develop-issue
 description: >-
   Implements an approved Forgejo issue through the development cycle (step/todo →
   step/doing → step/review → step/testing → step/uat): branches from release/hotfix
-  into cursor/*, assigns the ticket to the user, codes against acceptance criteria,
+  into feature/*, assigns the ticket to the user, codes against acceptance criteria,
   opens a WIP PR, and moves step/* labels live as work progresses. Use when the
   user points at a bug/defect/dependencies/story/change ticket, asks to develop/implement an issue, or run the development runner manually.
 ---
@@ -59,7 +59,7 @@ Only one `step/*` label at a time (`exclusive`).
 | Current | Work | On success | If stuck |
 |---------|------|------------|----------|
 | `step/todo` | Pick up; start implementation | → `step/doing` | Comment, add `blocked`, **stop** |
-| `step/doing` | Implement on `cursor/*`; open/update WIP PR | → `step/review` when ready for human | Comment, add `blocked`, **stop** |
+| `step/doing` | Implement on `feature/*`; open/update WIP PR | → `step/review` when ready for human | Comment, add `blocked`, **stop** |
 | `step/review` | Self-check WIP; mark PR **ready** for human. **Never approve your own PR.** | Human advances the issue | Fix on branch; keep WIP if not ready |
 | `step/testing` | Run project checks + issue test plan vs criteria | Pass → `step/uat`; fail → `step/todo` + failure notes comment | — |
 | `step/uat` | **Stop.** Leave for human | — | Human closes or sends back to `step/todo` |
@@ -70,7 +70,7 @@ Only one `step/*` label at a time (`exclusive`).
 Task Progress:
 - [ ] Step 1: Resolve issue reference
 - [ ] Step 2: Fetch issue + confirm developable
-- [ ] Step 3: Choose base branch + create/use cursor/* branch
+- [ ] Step 3: Choose base branch + create/use feature/* branch
 - [ ] Step 4: Implement (criteria + codebase)
 - [ ] Step 5: Verify (lint/test/build as appropriate)
 - [ ] Step 6: Open or update WIP PR; advance step/*
@@ -93,7 +93,7 @@ Use **user-forgejo**:
 1. `get_issue` — title, body, labels, milestone, assignees
 2. `list_issue_comments` — test plans, prior failure notes, Q&A
 3. Fetch linked parents (`Epic: #543`, `Parent: #531`) when they constrain scope
-4. Find an existing PR for this issue (`list_pull_requests` / search title `#{index}` / `cursor/{index}-*`)
+4. Find an existing PR for this issue (`list_pull_requests` / search title `#{index}` / `feature/{index}-*`)
 
 Redirect if out of scope (see above). If criteria are missing or the work is unclear after reading body + comments: comment, add `blocked`, **stop** — do not invent scope.
 
@@ -103,13 +103,13 @@ Once confirmed in scope, **pick up immediately**: assign the ticket to the authe
 
 | Situation | Base | Working branch |
 |-----------|------|----------------|
-| Normal work | Matching `release/*` for the issue milestone (e.g. milestone `0.12.0` → `release/0.12.0`) | `cursor/{index}-{short-slug}` |
-| Hotfix (`x.y.*` patch / `hotfix/*` line) | Matching `hotfix/*` | `cursor/{index}-{short-slug}` |
-| Human branch already exists as `feature/*` | Use that branch; do not rename | — |
+| Normal work | Matching `release/*` for the issue milestone (e.g. milestone `0.12.0` → `release/0.12.0`) | `feature/{index}-{short-slug}` |
+| Hotfix (`x.y.*` patch / `hotfix/*` line) | Matching `hotfix/*` | `feature/{index}-{short-slug}` |
+| A `feature/*` branch for this issue already exists | Use that branch; do not rename | — |
 
 ```bash
 git fetch origin
-git checkout -B cursor/{index}-{short-slug} origin/release/X.Y.Z   # or hotfix/*
+git checkout -B feature/{index}-{short-slug} origin/release/X.Y.Z   # or hotfix/*
 ```
 
 - Prefer the milestone’s release line; if unclear, ask once or use the repo’s current release branch the issue targets.
@@ -140,7 +140,7 @@ For `step/testing`, also walk the issue’s QA test-plan comment (from planning)
 
 **PR**
 
-- Head: `cursor/{index}-{short-slug}` → base: the `release/*` or `hotfix/*` used
+- Head: `feature/{index}-{short-slug}` → base: the `release/*` or `hotfix/*` used
 - Title: concise; include `(#{index})`
 - Body: use `.forgejo/PULL_REQUEST_TEMPLATE.md`; summarize changes + how tested
 - **Never auto-close the ticket.** The issue must stay open after merge so it can go through `step/testing` and `step/uat`. Link it with a non-closing reference such as `Refs #{index}`. Never put a closing keyword before the issue number, in the title, body or commit messages. Forgejo's closing keywords are `close`, `closes`, `closed`, `fix`, `fixes`, `fixed`, `resolve`, `resolves` and `resolved`, in any case. The PR template's `Fixes # (issue)` line must be **replaced** with `Refs #{index}`, not filled in.

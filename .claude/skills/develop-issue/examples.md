@@ -10,7 +10,7 @@
 
 1. Confirm no `needs/*`; criteria are clear → pick up
 2. `step/todo` → `step/doing`
-3. Branch: `cursor/528-effects-unclaimed-docs` from `origin/release/…`
+3. Branch: `feature/528-effects-unclaimed-docs` from `origin/release/…`
 4. Edit `docs/effects.md` only; extend CHANGELOG; run lint if needed
 5. Open draft PR → `release/…` with `Refs #528` (template's `Fixes #` line replaced — the issue must stay open for testing/UAT)
 6. When ready: undraft PR, `step/doing` → `step/review`, stop for human approve
